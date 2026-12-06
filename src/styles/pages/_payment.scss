@@ -1,6 +1,12 @@
+@use "../base/variables" as *;
+
+// ============================================================
+// CAMDO LUXURY — Payment
+// ============================================================
+
 .payment-page-container {
     max-width: 1440px;
-    padding: 56px 96px;
+    padding: clamp(32px, 5vw, 56px) clamp(16px, 6vw, 96px);
 
     @media (max-width: 768px) {
         padding: 24px 16px;
@@ -12,13 +18,13 @@
             align-items: center;
             gap: 16px;
             padding: 16px 0;
-            border-bottom: 1px solid #f0f0f0;
+            border-bottom: 1px solid rgba(20, 17, 15, 0.08);
 
             .product-image {
                 width: 60px;
                 height: 60px;
                 object-fit: cover;
-                border-radius: 4px;
+                border-radius: 8px;
             }
 
             .product-info {
@@ -41,13 +47,14 @@
             font-size: 18px;
 
             .total-price {
-                color: #d70018;
+                color: $color-secondary;
             }
         }
     }
 
     .payment-form-card {
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 18px;
+        border: 1px solid rgba(20, 17, 15, 0.08);
+        box-shadow: 0 16px 44px -32px rgba(20, 17, 15, 0.5);
     }
 }

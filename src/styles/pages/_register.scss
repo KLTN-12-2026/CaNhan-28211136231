@@ -1,0 +1,111 @@
+// ============================================================
+// CAMDO LUXURY — Register page
+// ============================================================
+
+.lux-register {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    background: #f7f3ec;
+}
+
+.lux-register--centered {
+    grid-template-columns: 1fr;
+    place-items: center;
+    padding: clamp(24px, 5vw, 64px) 16px;
+}
+
+.lux-register__aside {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(40px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(760px 460px at 80% 6%, rgba(185, 146, 86, 0.26), transparent 64%),
+        linear-gradient(160deg, #201b17 0%, #14110f 100%);
+    border-right: 1px solid rgba(185, 146, 86, 0.28);
+}
+
+.lux-register__aside-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.3;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+}
+
+.lux-register__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #d8b978;
+    background: rgba(216, 185, 120, 0.1);
+    border: 1px solid rgba(216, 185, 120, 0.26);
+}
+
+.lux-register__panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 48px);
+}
+
+.lux-register__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+}
+
+/* Password strength meter */
+.lux-register__meter {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.lux-register__meter span {
+    height: 4px;
+    border-radius: 999px;
+    transition: background 0.3s var(--lux-ease);
+}
+
+.lux-register .ant-form-item-label > label {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--lux-text);
+}
+
+.lux-register .ant-input-affix-wrapper,
+.lux-register .ant-picker,
+.lux-register .ant-select-selector {
+    border-radius: 12px !important;
+}
+
+@media (max-width: 991px) {
+    .lux-register {
+        grid-template-columns: 1fr;
+    }
+
+    .lux-register__aside {
+        padding: 40px 28px;
+        border-right: none;
+        border-bottom: 1px solid rgba(185, 146, 86, 0.28);
+    }
+}
+
+@media (max-width: 575px) {
+    .lux-register__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lux-register__panel {
+        padding: 24px 14px 48px;
+    }
+}

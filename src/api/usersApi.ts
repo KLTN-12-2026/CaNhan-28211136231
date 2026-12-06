@@ -41,6 +41,22 @@ const usersApi = {
         return axiosClient.put(`/users/${id}`, newPayload);
     },
 
+<<<<<<< HEAD
+    /** Đặt lại mật khẩu cho khách hàng (ADMIN) */
+    resetPassword: async (id: number, password: string) => {
+        return axiosClient.put(`/users/${id}/password`, { password });
+    },
+
+    /** Đổi mật khẩu của người dùng đang đăng nhập */
+    changeMyPassword: async (currentPassword: string, newPassword: string) => {
+        return axiosClient.put<UserProfile>("/users/me/password", {
+            currentPassword,
+            newPassword
+        });
+    },
+
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     delete: async (id: number) => {
         return axiosClient.delete(`/users/${id}`);
     }

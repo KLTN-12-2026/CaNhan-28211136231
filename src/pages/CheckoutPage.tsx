@@ -1,6 +1,11 @@
 import useAuth from "@/hooks/useAuth";
 import { useCart } from "@/hooks/useCart";
 import { useOrder } from "@/hooks/useOrder";
+<<<<<<< HEAD
+import { getEffectivePrice, getEffectivePriceType, sumEffectivePrice } from "@/lib/cartPricing";
+import { PRICE_FONT_FAMILY, PRICE_TYPE_LABEL } from "@/lib/pricing";
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import { CartItem } from "@/type/cart.type";
 import { PaymentMethod } from "@/type/order.type";
 import {
@@ -10,7 +15,11 @@ import {
     PhoneOutlined,
     UserOutlined
 } from "@ant-design/icons";
+<<<<<<< HEAD
+import { Button, Card, Col, Divider, Form, Input, Radio, Row, Space, Tag, Typography, message } from "antd";
+=======
 import { Button, Card, Col, Divider, Form, Input, Radio, Row, Space, Typography, message } from "antd";
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -44,7 +53,11 @@ const CheckoutPage = () => {
     }, [cartItemIds, navigate]);
 
     const selectedItems = cart.filter((item) => cartItemIds?.includes(item.cartItemId));
+<<<<<<< HEAD
+    const subTotal = sumEffectivePrice(selectedItems, currentUser?.id);
+=======
     const subTotal = selectedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     const shippingFee = 0; // Free shipping for now
     const total = subTotal + shippingFee;
 
@@ -59,6 +72,12 @@ const CheckoutPage = () => {
                 if (res.paymentUrl) {
                     message.loading("Đang chuyển hướng đến cổng thanh toán...", 1.5);
                     window.location.href = res.paymentUrl;
+<<<<<<< HEAD
+                } else if (request.paymentMethod === PaymentMethod.BANK_QR) {
+                    // Thanh toán QR ngân hàng — chuyển tới trang hiển thị mã QR
+                    navigate(`/payment/bank-qr/${res.orderId}`);
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                 } else {
                     message.success("Đặt hàng thành công!");
                     navigate("/orders/" + res.orderId);
@@ -109,8 +128,8 @@ const CheckoutPage = () => {
                             }
                             bordered={false}
                             style={{
-                                borderRadius: 16,
-                                boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+                                borderRadius: 18,
+                                boxShadow: "0 16px 44px -32px rgba(20,17,15,0.5)",
                                 marginBottom: 24
                             }}
                         >
@@ -181,8 +200,8 @@ const CheckoutPage = () => {
                             }
                             bordered={false}
                             style={{
-                                borderRadius: 16,
-                                boxShadow: "0 4px 20px rgba(0,0,0,0.05)"
+                                borderRadius: 18,
+                                boxShadow: "0 16px 44px -32px rgba(20,17,15,0.5)"
                             }}
                         >
                             <Form.Item name="paymentMethod">
@@ -209,6 +228,39 @@ const CheckoutPage = () => {
                                             </Space>
                                         </Radio.Button>
                                         <Radio.Button
+<<<<<<< HEAD
+                                            value={PaymentMethod.BANK_QR}
+                                            style={{
+                                                width: "100%",
+                                                height: "auto",
+                                                padding: "16px",
+                                                borderRadius: 12,
+                                                display: "flex",
+                                                alignItems: "center"
+                                            }}
+                                        >
+                                            <Space>
+                                                <div
+                                                    style={{
+                                                        width: 20,
+                                                        height: 20,
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        justifyContent: "center",
+                                                        background: "#f0f0f0",
+                                                        borderRadius: "50%"
+                                                    }}
+                                                >
+                                                    🏦
+                                                </div>
+                                                <Text strong>
+                                                    Thanh toán bằng QR ngân hàng (VietQR)
+                                                </Text>
+                                            </Space>
+                                        </Radio.Button>
+                                        <Radio.Button
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                             value={PaymentMethod.COD}
                                             style={{
                                                 width: "100%",
@@ -248,7 +300,7 @@ const CheckoutPage = () => {
                         bordered={false}
                         style={{
                             borderRadius: 20,
-                            boxShadow: "0 8px 30px rgba(0,0,0,0.08)",
+                            boxShadow: "0 22px 56px -34px rgba(20,17,15,0.55)",
                             position: "sticky",
                             top: 24
                         }}
@@ -289,9 +341,32 @@ const CheckoutPage = () => {
                                         <Text strong style={{ display: "block" }}>
                                             {item.productName || item.name}
                                         </Text>
+<<<<<<< HEAD
+                                        {(() => {
+                                            const priceType = getEffectivePriceType(item, currentUser?.id);
+                                            if (priceType === "ORIGINAL") return null;
+                                            return (
+                                                <Space size={4} wrap>
+                                                    <Tag
+                                                        color={priceType === "LIQUIDATION" ? "red" : "gold"}
+                                                        bordered={false}
+                                                    >
+                                                        {PRICE_TYPE_LABEL[priceType]}
+                                                    </Tag>
+                                                </Space>
+                                            );
+                                        })()}
+                                    </div>
+                                    <Text strong style={{ fontFamily: PRICE_FONT_FAMILY }}>
+                                        {formatCurrency(
+                                            getEffectivePrice(item, currentUser?.id) * item.quantity
+                                        )}
+                                    </Text>
+=======
                                         <Text type="secondary">Số lượng: {item.quantity}</Text>
                                     </div>
                                     <Text strong>{formatCurrency(item.price * item.quantity)}</Text>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                 </div>
                             ))}
                         </div>
@@ -307,7 +382,11 @@ const CheckoutPage = () => {
                                 }}
                             >
                                 <Text type="secondary">Tạm tính</Text>
+<<<<<<< HEAD
+                                <Text style={{ fontFamily: PRICE_FONT_FAMILY }}>{formatCurrency(subTotal)}</Text>
+=======
                                 <Text>{formatCurrency(subTotal)}</Text>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                             </div>
                             <div
                                 style={{
@@ -317,7 +396,11 @@ const CheckoutPage = () => {
                                 }}
                             >
                                 <Text type="secondary">Phí vận chuyển</Text>
+<<<<<<< HEAD
+                                <Text style={{ fontFamily: PRICE_FONT_FAMILY }}>{formatCurrency(shippingFee)}</Text>
+=======
                                 <Text>{formatCurrency(shippingFee)}</Text>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                             </div>
                             <Divider dashed />
                             <div
@@ -330,7 +413,11 @@ const CheckoutPage = () => {
                                 <Title level={4} style={{ margin: 0 }}>
                                     Tổng cộng
                                 </Title>
-                                <Title level={3} style={{ margin: 0, color: "#ff4d4f" }}>
+<<<<<<< HEAD
+                                <Title level={3} style={{ margin: 0, color: "#8d6b36", fontFamily: PRICE_FONT_FAMILY }}>
+=======
+                                <Title level={3} style={{ margin: 0, color: "#8d6b36" }}>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                     {formatCurrency(total)}
                                 </Title>
                             </div>
@@ -338,15 +425,18 @@ const CheckoutPage = () => {
 
                         <Button
                             type="primary"
-                            danger
                             size="large"
                             block
                             style={{
                                 height: 56,
-                                borderRadius: 12,
-                                fontSize: 18,
+                                borderRadius: 999,
+                                fontSize: 17,
                                 fontWeight: 700,
-                                boxShadow: "0 8px 20px rgba(255, 77, 79, 0.3)"
+                                letterSpacing: "0.03em",
+                                background: "linear-gradient(135deg, #e3c68e, #b99256)",
+                                color: "#14110f",
+                                border: "none",
+                                boxShadow: "0 14px 30px -16px rgba(185,146,86,0.9)"
                             }}
                             onClick={() => form.submit()}
                             loading={isCheckingOut}

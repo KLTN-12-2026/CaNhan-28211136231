@@ -2,6 +2,10 @@
 import productsApi from "@/api/productsApi";
 import DashboardStatsFeature from "@/features/DashboardStatsFeature";
 import { useProducts } from "@/hooks/useProducts";
+<<<<<<< HEAD
+import { NUMBER_FONT_FAMILY } from "@/lib/typography";
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import { Product } from "@/type/product.type";
 import { DeleteOutlined, EditOutlined, PlusOutlined, SearchOutlined } from "@ant-design/icons";
 import { Button, Card, Flex, Input, message, Popconfirm, Select, Space, Table, Tag, theme, Typography } from "antd";
@@ -57,14 +61,28 @@ const AdminProductsPage: React.FC = () => {
             title: "Sản phẩm",
             dataIndex: "name",
             key: "productName",
+<<<<<<< HEAD
+            render: (text: string) => (
+                <Text strong style={{ fontFamily: NUMBER_FONT_FAMILY }}>
+                    {text}
+                </Text>
+            )
+=======
             render: (text: string) => <Text strong>{text}</Text>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
         },
         {
             title: "Giá",
             dataIndex: "price",
             key: "price",
             render: (price: number) => (
+<<<<<<< HEAD
+                <Text style={{ color: token.colorPrimary, fontWeight: 600, fontFamily: NUMBER_FONT_FAMILY }}>
+                    {price?.toLocaleString()} VND
+                </Text>
+=======
                 <Text style={{ color: token.colorPrimary, fontWeight: 600 }}>{price?.toLocaleString()} VND</Text>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
             )
         },
         {
@@ -104,7 +122,11 @@ const AdminProductsPage: React.FC = () => {
             render: (_: any, record: Product) => {
                 const isDeleted = record.isActived === false;
                 const isSoldOut = record.status === "SOLD_OUT";
+<<<<<<< HEAD
+                const isDisabled = isDeleted;
+=======
                 const isDisabled = isDeleted || isSoldOut;
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
                 const titleText = isDeleted ? "Sản phẩm đã bị xoá" : isSoldOut ? "Sản phẩm đã bán" : undefined;
 
@@ -115,7 +137,11 @@ const AdminProductsPage: React.FC = () => {
                             shape="circle"
                             icon={<EditOutlined />}
                             onClick={() => handleEdit(record.id)}
+<<<<<<< HEAD
+                            disabled={isDisabled || isSoldOut}
+=======
                             disabled={isDisabled}
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                             title={titleText || "Chỉnh sửa"}
                         />
                         <Popconfirm

@@ -1,24 +1,29 @@
 @use "../../base/variables" as *;
 
+// ============================================================
+// CAMDO LUXURY — Admin dashboard
+// ============================================================
+
 .admin-dashboard-page {
     .stats-cards {
         margin-bottom: 24px;
 
         .ant-card {
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(20, 17, 15, 0.08);
+            box-shadow: 0 16px 44px -32px rgba(20, 17, 15, 0.5);
         }
 
         .ant-statistic-title {
-            color: #acacac;
+            color: $color-text-muted;
         }
 
         .ant-statistic-content-prefix {
-            font-size: 24px;
+            font-size: 22px;
             padding: 8px;
             border-radius: 50%;
-            background-color: #e6f7ff;
-            color: #1890ff;
+            background-color: rgba(185, 146, 86, 0.12);
+            color: $color-secondary;
             margin-right: 12px;
         }
     }
@@ -26,9 +31,10 @@
     .chart-card,
     .table-card {
         margin-bottom: 24px;
-        border-radius: 8px;
-        background-color: #fff;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border-radius: 18px;
+        background-color: #fffdfa;
+        border: 1px solid rgba(20, 17, 15, 0.08);
+        box-shadow: 0 16px 44px -32px rgba(20, 17, 15, 0.5);
 
         .chart-header,
         .table-header {
@@ -141,7 +147,8 @@
         }
 
         .ant-table-thead > tr > th {
-            background-color: #fafafa;
+            background-color: #f2ece1;
+            color: #4b443c;
             white-space: nowrap;
         }
 
@@ -152,7 +159,7 @@
         .ant-tag {
             min-width: 80px;
             text-align: center;
-            border-radius: 4px;
+            border-radius: 999px;
         }
 
         .ant-table-wrapper {

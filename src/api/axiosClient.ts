@@ -1,9 +1,10 @@
+import { errorMessage as readableError } from "@/lib/errorMessage";
 import { errorEmitter } from "@/lib/errorEmitter";
 import axios, { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from "axios";
 import authApi from "./authApi";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
-const REFRESH_URL = import.meta.env.VITE_API_REFRESH_URL || "";
+const REFRESH_URL = import.meta.env.VITE_API_REFRESH_URL || BASE_URL;
 
 export type CustomAxiosInstance = AxiosInstance;
 
@@ -46,11 +47,7 @@ axiosClient.interceptors.response.use(
 
         // Extract error message from response
         const errorData = error.response?.data as Record<string, unknown> | undefined;
-        const errorMessage =
-            (errorData?.message as string) ||
-            (errorData?.error as string) ||
-            error.message ||
-            "Lỗi hệ thống, vui lòng thử lại sau";
+        const errorMessage = readableError(errorData, error.message);
 
         // Build full detail string for the "View Detail" popup
         const fullDetail = JSON.stringify(

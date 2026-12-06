@@ -1,12 +1,30 @@
 // [UI ONLY] Redesigned ProductForm with premium fintech aesthetic
 import { useCategories } from "@/hooks/useCategories";
 import { useUsers } from "@/hooks/useUsers";
+<<<<<<< HEAD
+import { generateContractCode } from "@/lib/contractCode";
+import {
+    countDescriptionBullets,
+    MAX_DESCRIPTION_BULLETS,
+    normalizeDescription
+} from "@/lib/description";
+import { calcDailyProfit, calcRedemption, MIN_BILLABLE_DAYS } from "@/lib/pawning";
+import { NUMBER_FONT_FAMILY } from "@/lib/typography";
+import { CloseOutlined, InboxOutlined, InfoCircleOutlined, SaveOutlined } from "@ant-design/icons";
+import {
+    Alert,
+=======
 import { CloseOutlined, InboxOutlined, SaveOutlined } from "@ant-design/icons";
 import {
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     Button,
     Card,
     Col,
     DatePicker,
+<<<<<<< HEAD
+    Descriptions,
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     Flex,
     Form,
     Input,
@@ -14,12 +32,20 @@ import {
     Row,
     Select,
     theme,
+<<<<<<< HEAD
+    Tooltip,
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     Typography,
     Upload,
     UploadFile
 } from "antd";
 import dayjs from "dayjs";
+<<<<<<< HEAD
+import React, { useEffect, useMemo, useState } from "react";
+=======
 import React, { useEffect, useRef, useState } from "react";
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
 const { Title, Text } = Typography;
 
@@ -75,7 +101,47 @@ const ProductForm: React.FC<ProductFormProps> = ({
     const { categories } = useCategories();
     const { users } = useUsers();
     const { token } = theme.useToken();
+<<<<<<< HEAD
+
+    // Theo dõi giá trị định giá & ngày để tính lợi nhuận mỗi ngày + bảng tổng tiền chuộc
+    const priceValue = Form.useWatch("price", form);
+    const startDateValue = Form.useWatch("startDate", form);
+    const endDateValue = Form.useWatch("endDate", form);
+    const descriptionValue = Form.useWatch("description", form);
+
+    /** Số gạch đầu dòng đã nhập trong mô tả sản phẩm */
+    const bulletCount = countDescriptionBullets(descriptionValue);
+
+    const priceNumber = Number(priceValue) || 0;
+
+    /** Ngày giải ngân (ngày bắt đầu) */
+    const disbursementDate = useMemo(() => (startDateValue ? dayjs(startDateValue) : null), [startDateValue]);
+
+    /**
+     * Ngày khách đến chuộc:
+     * - Nếu hợp đồng đã kết thúc → dùng ngày kết thúc
+     * - Nếu hợp đồng đang chạy → dùng ngày hôm nay
+     */
+    const redemptionDate = useMemo(() => {
+        if (!disbursementDate) return null;
+        if (endDateValue) {
+            const end = dayjs(endDateValue);
+            return end.isBefore(dayjs()) ? end : dayjs();
+        }
+        return dayjs();
+    }, [disbursementDate, endDateValue]);
+
+    /** Số ngày thực tế khách cầm đồ (N) */
+    const actualDays = useMemo(() => {
+        if (!disbursementDate || !redemptionDate) return 0;
+        return Math.max(0, redemptionDate.diff(disbursementDate, "day"));
+    }, [disbursementDate, redemptionDate]);
+
+    /** Bóc tách khoản thanh toán khi chuộc */
+    const breakdown = useMemo(() => calcRedemption(priceNumber, actualDays), [priceNumber, actualDays]);
+=======
     const initialStartDate = useRef<dayjs.Dayjs | null>(null);
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
     const fillCustomerFields = (userId: any) => {
         if (!userId || !users) return;
@@ -100,6 +166,13 @@ const ProductForm: React.FC<ProductFormProps> = ({
 
             const formattedData = {
                 ...initialData,
+<<<<<<< HEAD
+                // "Giá trị định giá" là giá thế chấp gốc (pawnPrice). Sau khi sản phẩm được đăng
+                // thanh lý, `price` đã đổi sang giá bán nên phải lấy từ `pawnPrice` để không
+                // hiển thị nhầm và không ghi đè giá bán khi admin lưu.
+                price: initialData.pawnPrice ?? initialData.price,
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                 startDate: initialData.startDate ? dayjs(initialData.startDate) : null,
                 endDate: initialData.endDate ? dayjs(initialData.endDate) : null,
                 customerId: customerId ? Number(customerId) : undefined,
@@ -110,10 +183,13 @@ const ProductForm: React.FC<ProductFormProps> = ({
                 idCard: initialData.user?.cardId
             };
 
+<<<<<<< HEAD
+=======
             if (initialData.startDate) {
                 initialStartDate.current = dayjs(initialData.startDate);
             }
 
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
             form.setFieldsValue(formattedData);
 
             if (initialData.images) {
@@ -129,6 +205,20 @@ const ProductForm: React.FC<ProductFormProps> = ({
         }
     }, [initialData, form]);
 
+<<<<<<< HEAD
+    // Tạo hợp đồng mới: mã hợp đồng được sinh tự động, admin không cần nhập tay.
+    // Backend cũng tự sinh mã nếu giao diện không gửi lên (fallback an toàn).
+    useEffect(() => {
+        if (isEdit || readOnly) return;
+
+        const current = form.getFieldValue("code");
+        if (!current) {
+            form.setFieldValue("code", generateContractCode());
+        }
+    }, [isEdit, readOnly, form]);
+
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     const handleUploadChange = ({ fileList: newFileList }: any) => {
         setFileList(newFileList);
         form.setFieldsValue({ images: newFileList });
@@ -145,6 +235,11 @@ const ProductForm: React.FC<ProductFormProps> = ({
                     startDate: values.startDate ? values.startDate.format("YYYY-MM-DD") : null,
                     endDate: values.endDate ? values.endDate.format("YYYY-MM-DD") : null,
                     stockQty: values.stockQty || 1,
+<<<<<<< HEAD
+                    // Mô tả được lưu theo dạng gạch đầu dòng chuẩn hoá (tối đa 7 mục).
+                    description: normalizeDescription(values.description),
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
                     imageIds: fileList
                         .map((f) => f.response?.id || f.uid)
@@ -166,6 +261,56 @@ const ProductForm: React.FC<ProductFormProps> = ({
                     title={
                         <Flex vertical gap={4}>
                             <Title level={4} style={{ margin: 0 }}>
+<<<<<<< HEAD
+                                Thông tin khách hàng
+                            </Title>
+                            <Text type="secondary" style={{ fontSize: 12 }}>
+                                Xác thực chủ sở hữu tài sản
+                            </Text>
+                        </Flex>
+                    }
+                >
+                    <Row gutter={[24, 0]}>
+                        <Col xs={24} md={12}>
+                            <Form.Item label="Họ tên khách hàng" name="customerId" rules={[{ required: true }]}>
+                                <Select
+                                    showSearch
+                                    placeholder="Tìm kiếm khách hàng"
+                                    onChange={fillCustomerFields}
+                                    optionFilterProp="label"
+                                    options={users?.map((u: any) => ({
+                                        label: u.name,
+                                        value: u.id
+                                    }))}
+                                    disabled={readOnly}
+                                />
+                            </Form.Item>
+                        </Col>
+                        <Col xs={24} md={12}>
+                            <Form.Item label="Số điện thoại" name="phone">
+                                <Input readOnly />
+                            </Form.Item>
+                        </Col>
+                        <Col xs={24} md={12}>
+                            <Form.Item label="Số CCCD" name="idCard">
+                                <Input readOnly />
+                            </Form.Item>
+                        </Col>
+                        <Col xs={24} md={12}>
+                            <Form.Item label="Địa chỉ" name="address">
+                                <Input readOnly />
+                            </Form.Item>
+                        </Col>
+                    </Row>
+                </Card>
+
+                <Card
+                    style={{ boxShadow: "0 2px 8px rgba(0,0,0,0.04)", borderRadius: 12 }}
+                    title={
+                        <Flex vertical gap={4}>
+                            <Title level={4} style={{ margin: 0 }}>
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                 {isEdit ? "Cập nhật sản phẩm" : "Tạo hợp đồng mới"}
                             </Title>
                             <Text type="secondary" style={{ fontSize: 12 }}>
@@ -210,7 +355,17 @@ const ProductForm: React.FC<ProductFormProps> = ({
                                 name="code"
                                 rules={[{ required: true, message: "Vui lòng nhập mã" }]}
                             >
+<<<<<<< HEAD
+                                <Input
+                                    placeholder="P-XXXXXX"
+                                    // Tạo mới: mã được sinh tự động nên không nhập tay được.
+                                    // Chỉnh sửa: giữ mã cũ, admin có thể sửa nếu cần.
+                                    readOnly={!isEdit}
+                                    disabled={readOnly}
+                                />
+=======
                                 <Input placeholder="P-XXXXXX" disabled={readOnly} />
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                             </Form.Item>
                         </Col>
 
@@ -226,12 +381,38 @@ const ProductForm: React.FC<ProductFormProps> = ({
                                     addonAfter="VNĐ"
                                     formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
                                     disabled={readOnly}
+<<<<<<< HEAD
+                                    onChange={(value) => {
+                                        // Tự động tính lợi nhuận mỗi ngày = Tiền gốc × 0,05%
+                                        if (!readOnly) {
+                                            form.setFieldValue("dailyProfit", calcDailyProfit(Number(value) || 0));
+                                        }
+                                    }}
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                 />
                             </Form.Item>
                         </Col>
 
                         <Col xs={24} md={12}>
+<<<<<<< HEAD
+                            <Form.Item
+                                label={
+                                    <Flex align="center" gap={6}>
+                                        <span>Lợi nhuận mỗi ngày</span>
+                                        <Tooltip
+                                            title={`Tự động tính = Giá trị định giá × 0,05%/ngày. Có thể chỉnh tay nếu cần.`}
+                                        >
+                                            <InfoCircleOutlined style={{ color: "#b99256" }} />
+                                        </Tooltip>
+                                    </Flex>
+                                }
+                                name="dailyProfit"
+                                rules={[{ required: true, message: "Vui lòng nhập lợi nhuận mỗi ngày" }]}
+                            >
+=======
                             <Form.Item label="Lợi nhuận mỗi ngày" name="dailyProfit" rules={[{ required: true }]}>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                 <InputNumber
                                     min={0}
                                     style={{ width: "100%" }}
@@ -242,6 +423,31 @@ const ProductForm: React.FC<ProductFormProps> = ({
                             </Form.Item>
                         </Col>
 
+<<<<<<< HEAD
+                        {(initialData as any)?.status === "LIQUIDATION" && (
+                            <Col xs={24} md={12}>
+                                <Form.Item
+                                    label={
+                                        <Flex align="center" gap={6}>
+                                            <span>Giá đăng thanh lý</span>
+                                            <Tooltip title="Giá bán cho khách hàng khác. Chủ thế chấp vẫn mua lại với giá chuộc.">
+                                                <InfoCircleOutlined style={{ color: "#b99256" }} />
+                                            </Tooltip>
+                                        </Flex>
+                                    }
+                                >
+                                    <InputNumber
+                                        min={0}
+                                        style={{ width: "100%" }}
+                                        addonAfter="VNĐ"
+                                        value={(initialData as any)?.liquidationPrice ?? undefined}
+                                        formatter={(value) => `${value}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+                                        disabled
+                                    />
+                                </Form.Item>
+                            </Col>
+                        )}
+=======
                         <Col xs={24} md={12}>
                             <Form.Item
                                 label="Số lượng sản phẩm"
@@ -263,6 +469,7 @@ const ProductForm: React.FC<ProductFormProps> = ({
                                 />
                             </Form.Item>
                         </Col>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
                         <Col xs={24} md={6}>
                             <Form.Item
@@ -275,6 +482,15 @@ const ProductForm: React.FC<ProductFormProps> = ({
                                     format="DD/MM/YYYY"
                                     placeholder="Chọn ngày"
                                     disabled={readOnly}
+<<<<<<< HEAD
+                                    // Admin được sửa ngày bắt đầu của các tháng trước
+                                    // (kể cả ngày trong quá khứ) khi chỉnh sửa hợp đồng.
+                                    // Khi tạo mới thì không cho chọn ngày quá khứ.
+                                    disabledDate={(current) => {
+                                        if (!current) return false;
+                                        if (!isEdit) {
+                                            return current < dayjs().startOf("day");
+=======
                                     disabledDate={(current) => {
                                         if (!current) return false;
                                         const today = dayjs().startOf("day");
@@ -284,6 +500,7 @@ const ProductForm: React.FC<ProductFormProps> = ({
                                         }
                                         if (isEdit && initialStartDate.current) {
                                             return current < initialStartDate.current.startOf("day");
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                         }
                                         return false;
                                     }}
@@ -321,6 +538,13 @@ const ProductForm: React.FC<ProductFormProps> = ({
                                     format="DD/MM/YYYY"
                                     placeholder="Chọn ngày"
                                     disabled={readOnly}
+<<<<<<< HEAD
+                                    // Ngày kết thúc KHÔNG bị giới hạn:
+                                    // admin được chọn bất kỳ ngày nào (quá khứ, hiện tại
+                                    // hay tương lai xa). Chỉ còn kiểm tra logic ở form
+                                    // bên dưới (ngày kết thúc phải sau hoặc bằng ngày bắt đầu).
+                                    disabledDate={() => false}
+=======
                                     disabledDate={(current) => {
                                         if (!current) return false;
 
@@ -333,15 +557,63 @@ const ProductForm: React.FC<ProductFormProps> = ({
 
                                         return false;
                                     }}
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                 />
                             </Form.Item>
                         </Col>
 
                         <Col xs={24}>
+<<<<<<< HEAD
+                            <Form.Item
+                                label={
+                                    <Flex align="center" gap={6}>
+                                        <span>Mô tả sản phẩm</span>
+                                        <Tooltip title={`Tối đa ${MAX_DESCRIPTION_BULLETS} gạch đầu dòng. Mỗi dòng là một gạch đầu dòng.`}>
+                                            <InfoCircleOutlined style={{ color: "#b99256" }} />
+                                        </Tooltip>
+                                    </Flex>
+                                }
+                                name="description"
+                                extra={
+                                    <Flex justify="flex-end" style={{ fontSize: 12, marginTop: 4 }}>
+                                        <Text
+                                            type={bulletCount >= MAX_DESCRIPTION_BULLETS ? "warning" : "secondary"}
+                                            style={{ fontSize: 12 }}
+                                        >
+                                            {bulletCount}/{MAX_DESCRIPTION_BULLETS} gạch đầu dòng
+                                        </Text>
+                                    </Flex>
+                                }
+                                rules={[
+                                    {
+                                        validator: (_, value) => {
+                                            if (countDescriptionBullets(value) > MAX_DESCRIPTION_BULLETS) {
+                                                return Promise.reject(
+                                                    new Error(
+                                                        `Tối đa ${MAX_DESCRIPTION_BULLETS} gạch đầu dòng cho mô tả sản phẩm`
+                                                    )
+                                                );
+                                            }
+                                            return Promise.resolve();
+                                        }
+                                    }
+                                ]}
+                            >
+                                <Input.TextArea
+                                    rows={7}
+                                    placeholder={
+                                        "Mỗi dòng là một gạch đầu dòng:\n" +
+                                        "- Ngoại quan: 95% mới, không trầy xước\n" +
+                                        "- Phụ kiện đầy đủ: hộp, sạc, cáp\n" +
+                                        "- Pin còn 87% công suất\n" +
+                                        "- Bảo hành chính hãng còn 11 tháng"
+                                    }
+=======
                             <Form.Item label="Mô tả hiện trạng tài sản" name="description">
                                 <Input.TextArea
                                     rows={3}
                                     placeholder="Mô tả chi tiết ngoại quan, lỗi (nếu có)..."
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                     disabled={readOnly}
                                 />
                             </Form.Item>
@@ -378,6 +650,114 @@ const ProductForm: React.FC<ProductFormProps> = ({
                                 </Upload.Dragger>
                             </Form.Item>
                         </Col>
+<<<<<<< HEAD
+
+                        {/* ------- Bảng tính tiền chuộc ------- */}
+                        <Col xs={24}>
+                            <Card
+                                size="small"
+                                title={
+                                    <Flex vertical gap={4}>
+                                        <Title level={5} style={{ margin: 0 }}>
+                                            Bảng tính tiền khi khách chuộc
+                                        </Title>
+                                        <Text type="secondary" style={{ fontSize: 12 }}>
+                                            Lãi 0,05%/ngày trên tiền gốc · Phí dịch vụ 0,07%/ngày · Tối thiểu{" "}
+                                            {MIN_BILLABLE_DAYS} ngày
+                                        </Text>
+                                    </Flex>
+                                }
+                                style={{
+                                    marginTop: 8,
+                                    borderRadius: 12,
+                                    background: "linear-gradient(135deg, #fdfaf4 0%, #f7f1e6 100%)",
+                                    border: "1px solid rgba(185,146,86,0.28)"
+                                }}
+                            >
+                                <Descriptions
+                                    size="small"
+                                    column={{ xs: 1, sm: 2 }}
+                                    items={[
+                                        {
+                                            key: "principal",
+                                            label: "Tiền gốc (giá trị định giá)",
+                                            children: (
+                                                <Text strong style={{ fontFamily: NUMBER_FONT_FAMILY }}>
+                                                    {breakdown.principal.toLocaleString("vi-VN")} ₫
+                                                </Text>
+                                            )
+                                        },
+                                        {
+                                            key: "actualDays",
+                                            label: "Số ngày thực tế (N)",
+                                            children: (
+                                                <Text strong style={{ fontFamily: NUMBER_FONT_FAMILY }}>
+                                                    {breakdown.actualDays} ngày
+                                                </Text>
+                                            )
+                                        },
+                                        {
+                                            key: "billableDays",
+                                            label: "Số ngày tính tiền (D)",
+                                            children: (
+                                                <Text strong style={{ color: "#8d6b36", fontFamily: NUMBER_FONT_FAMILY }}>
+                                                    {breakdown.billableDays} ngày
+                                                    {breakdown.actualDays > 0 &&
+                                                        breakdown.actualDays <= MIN_BILLABLE_DAYS && (
+                                                            <Text
+                                                                type="secondary"
+                                                                style={{ fontWeight: 400, fontSize: 12 }}
+                                                            >
+                                                                {" "}
+                                                                (tối thiểu {MIN_BILLABLE_DAYS} ngày)
+                                                            </Text>
+                                                        )}
+                                                </Text>
+                                            )
+                                        },
+                                        {
+                                            key: "interest",
+                                            label: "Tiền lãi (0,05% × N)",
+                                            children: (
+                                                <Text strong style={{ fontFamily: NUMBER_FONT_FAMILY }}>
+                                                    {breakdown.interest.toLocaleString("vi-VN")} ₫
+                                                </Text>
+                                            )
+                                        },
+                                        {
+                                            key: "serviceFee",
+                                            label: "Phí dịch vụ (0,07% × D)",
+                                            children: (
+                                                <Text strong style={{ fontFamily: NUMBER_FONT_FAMILY }}>
+                                                    {breakdown.serviceFee.toLocaleString("vi-VN")} ₫
+                                                </Text>
+                                            )
+                                        },
+                                        {
+                                            key: "total",
+                                            label: "Tổng tiền khách phải thanh toán",
+                                            children: (
+                                                <Text
+                                                    strong
+                                                    style={{ fontSize: 15, color: "#8d6b36", fontFamily: NUMBER_FONT_FAMILY }}
+                                                >
+                                                    {breakdown.total.toLocaleString("vi-VN")} ₫
+                                                </Text>
+                                            )
+                                        }
+                                    ]}
+                                />
+
+                                {actualDays === 0 && (
+                                    <Alert
+                                        type="info"
+                                        showIcon
+                                        style={{ marginTop: 12, borderRadius: 8 }}
+                                        message="Chọn ngày bắt đầu (ngày giải ngân) để xem bảng tính tiền khi khách chuộc."
+                                    />
+                                )}
+                            </Card>
+=======
                     </Row>
                 </Card>
 
@@ -424,6 +804,7 @@ const ProductForm: React.FC<ProductFormProps> = ({
                             <Form.Item label="Địa chỉ" name="address">
                                 <Input readOnly />
                             </Form.Item>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                         </Col>
                     </Row>
                 </Card>

@@ -1,27 +1,33 @@
 @use "../../base/variables" as *;
 
+// ============================================================
+// CAMDO LUXURY — Admin products
+// ============================================================
+
 .admin-products-page {
     .stats-cards-products {
         margin-bottom: 24px;
 
         .ant-card {
-            border: 1px solid #eee;
-            border-radius: 8px;
+            border: 1px solid rgba(20, 17, 15, 0.08);
+            border-radius: 16px;
+            box-shadow: 0 16px 44px -32px rgba(20, 17, 15, 0.5);
         }
 
         .ant-statistic-content-prefix {
-            font-size: 24px;
+            font-size: 22px;
             padding: 8px;
             border-radius: 50%;
-            background-color: #e6f7ff;
-            color: #1890ff;
+            background-color: rgba(185, 146, 86, 0.12);
+            color: $color-secondary;
         }
     }
 
     .products-table-card {
-        border-radius: 8px;
-        background-color: #fff;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border-radius: 18px;
+        background-color: #fffdfa;
+        border: 1px solid rgba(20, 17, 15, 0.08);
+        box-shadow: 0 16px 44px -32px rgba(20, 17, 15, 0.5);
 
         .table-toolbar {
             display: flex;
@@ -34,10 +40,6 @@
                 display: flex;
                 align-items: center;
                 gap: 16px;
-
-                @media (max-width: 768px) {
-                    /* Add responsive styles if needed */
-                }
             }
 
             @media (max-width: 992px) {
@@ -52,7 +54,8 @@
         }
 
         .ant-table-thead > tr > th {
-            background-color: $color-gray;
+            background-color: #f2ece1;
+            color: #4b443c;
             white-space: nowrap;
         }
 

@@ -1,6 +1,12 @@
+@use "../base/variables" as *;
+
+// ============================================================
+// CAMDO LUXURY — Product detail
+// ============================================================
+
 .product-detail-page {
-    padding: 16px;
-    max-width: 1200px;
+    padding: clamp(20px, 3vw, 40px);
+    max-width: 1320px;
     margin: auto;
 
     .main-product-section {
@@ -29,8 +35,8 @@
             .thumbnail-item {
                 width: 80px;
                 height: 80px;
-                border: 2px solid #e8e8e8;
-                border-radius: 8px;
+                border: 2px solid rgba(20, 17, 15, 0.1);
+                border-radius: 12px;
                 cursor: pointer;
                 overflow: hidden;
                 transition: border-color 0.3s;
@@ -43,12 +49,12 @@
                 }
 
                 &:hover {
-                    border-color: #1677ff;
+                    border-color: $color-primary;
                 }
 
                 &--active {
-                    border-color: #1677ff;
-                    box-shadow: 0 0 5px rgba(22, 119, 255, 0.5);
+                    border-color: $color-primary;
+                    box-shadow: 0 0 6px rgba(185, 146, 86, 0.5);
                 }
 
                 @media (max-width: 768px) {
@@ -60,8 +66,8 @@
 
         .main-image-container {
             flex: 1;
-            border: 1px solid #f0f0f0;
-            border-radius: 8px;
+            border: 1px solid rgba(20, 17, 15, 0.08);
+            border-radius: 16px;
             overflow: hidden;
 
             .main-image {
@@ -85,14 +91,15 @@
             flex-wrap: wrap;
 
             .current-price {
-                font-size: 28px;
-                font-weight: bold;
-                color: #d70018;
+                font-size: 30px;
+                font-weight: 700;
+                color: $color-secondary;
+                font-family: var(--lux-font-display);
             }
 
             .original-price {
                 font-size: 18px;
-                color: #707070;
+                color: $color-text-muted;
             }
         }
 
@@ -115,24 +122,24 @@
             }
 
             .btn-add-to-cart {
-                background-color: #4caf50;
-                color: white;
-                border-color: #4caf50;
+                background-color: $color-primary;
+                color: $color-white;
+                border-color: $color-primary;
 
                 &:hover {
-                    background-color: #45a049;
-                    border-color: #45a049;
+                    background-color: $color-secondary;
+                    border-color: $color-secondary;
                 }
             }
 
             .btn-buy-now {
-                background-color: #ff5722;
-                color: white;
-                border-color: #ff5722;
+                background-color: $color-dark;
+                color: $color-text-light;
+                border-color: $color-dark;
 
                 &:hover {
-                    background-color: #e64a19;
-                    border-color: #e64a19;
+                    background-color: $color-text-dark;
+                    border-color: $color-text-dark;
                 }
             }
         }
@@ -151,8 +158,8 @@
 
         .ant-card-meta-description {
             font-size: 14px;
-            color: #d70018;
-            font-weight: 500;
+            color: $color-secondary;
+            font-weight: 600;
         }
     }
 }

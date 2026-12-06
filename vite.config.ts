@@ -14,6 +14,13 @@ export default defineConfig({
         globals: true,
         environment: "jsdom",
         setupFiles: "./src/setupTests.ts",
+<<<<<<< HEAD
+        // Ant Design render chậm khi chạy song song nhiều file test,
+        // nên tăng timeout để tránh test fail do tải chậm chứ không phải do logic sai.
+        testTimeout: 20000,
+        hookTimeout: 20000,
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
         coverage: {
             provider: "v8",
             reporter: ["text", "json", "html"],

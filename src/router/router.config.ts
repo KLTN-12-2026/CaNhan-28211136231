@@ -3,6 +3,10 @@ import AdminCategoryFormPage from "@/pages/Admin/AdminCategoryFormPage";
 import AdminCustomerDetailPage from "@/pages/Admin/AdminCustomerDetailPage";
 import AdminCustomersPage from "@/pages/Admin/AdminCustomersPage";
 import AdminDashboardPage from "@/pages/Admin/AdminDashboardPage";
+<<<<<<< HEAD
+import AdminExtensionsPage from "@/pages/Admin/AdminExtensionsPage";
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import AdminOrdersPage from "@/pages/Admin/AdminOrdersPage";
 import AdminProductCreatePage from "@/pages/Admin/AdminProductCreatePage";
 import AdminProductDetailPage from "@/pages/Admin/AdminProductDetailPage";
@@ -40,7 +44,11 @@ export const publicRoutes: RouteConfig[] = [
     },
     {
         path: "/products",
+<<<<<<< HEAD
+        label: "Sản phẩm đang thanh lý",
+=======
         label: "Đang thanh lý",
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
         component: ProductsPage,
         showInMenu: true,
         requiresLayout: true
@@ -79,7 +87,11 @@ export const privateRoutes: RouteConfig[] = [
     },
     {
         path: "/my-products",
+<<<<<<< HEAD
+        label: "Sản phẩm đang thế chấp",
+=======
         label: "Sản phẩm đã cầm của tôi",
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
         component: MyProductsPage,
         showInMenu: true,
         requiresLayout: true,
@@ -111,13 +123,28 @@ export const privateRoutes: RouteConfig[] = [
     },
     {
         path: "/admin/products",
+<<<<<<< HEAD
+        label: "Quản lý đơn hàng cầm đồ",
+=======
         label: "Quản lý sản phẩm",
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
         component: AdminProductsPage,
         showInMenu: true,
         requiresLayout: true,
         roles: ["ADMIN"]
     },
     {
+<<<<<<< HEAD
+        path: "/admin/orders",
+        label: "Quản lý đơn hàng thanh lý",
+        component: AdminOrdersPage,
+        showInMenu: true,
+        requiresLayout: true,
+        roles: ["ADMIN"]
+    },
+    {
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
         path: "/admin/categories",
         label: "Danh mục",
         component: AdminCategoriesPage,
@@ -160,9 +187,15 @@ export const privateRoutes: RouteConfig[] = [
         roles: ["ADMIN"]
     },
     {
+<<<<<<< HEAD
+        path: "/admin/extensions",
+        label: "Quản lý gia hạn",
+        component: AdminExtensionsPage,
+=======
         path: "/admin/orders",
         label: "Quản lý đơn hàng",
         component: AdminOrdersPage,
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
         showInMenu: true,
         requiresLayout: true,
         roles: ["ADMIN"]

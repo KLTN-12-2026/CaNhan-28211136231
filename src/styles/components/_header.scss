@@ -1,7 +1,11 @@
+// ============================================================
+// CAMDO LUXURY — Header
+// ============================================================
+
 .app-header {
-    background-color: white !important;
+    background-color: #14110f !important;
     padding: 0 24px;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid rgba(185, 146, 86, 0.28);
 
     .header-content {
         display: flex;
@@ -67,6 +71,27 @@
 
 .auth-section {
     flex-shrink: 0;
+}
+
+/* ---------- Interaction hooks ---------- */
+.nav-item-hover {
+    &:hover {
+        background: rgba(216, 185, 120, 0.12) !important;
+    }
+}
+
+.cart-button-hover {
+    &:hover {
+        background: rgba(216, 185, 120, 0.2) !important;
+        border-color: rgba(216, 185, 120, 0.55) !important;
+    }
+}
+
+.user-profile-hover {
+    &:hover {
+        background: rgba(216, 185, 120, 0.14) !important;
+        border-color: rgba(216, 185, 120, 0.5) !important;
+    }
 }
 
 .mobile-menu-icon {

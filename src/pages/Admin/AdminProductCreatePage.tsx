@@ -2,6 +2,10 @@
 import fileApi from "@/api/filesApi";
 import productsApi from "@/api/productsApi";
 import ProductForm from "@/components/admin/ProductForm";
+<<<<<<< HEAD
+import { normalizeDescription } from "@/lib/description";
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import { useQueryClient } from "@tanstack/react-query";
 import { Flex, message, UploadFile } from "antd";
 import dayjs from "dayjs";
@@ -35,12 +39,21 @@ const AdminProductCreatePage: React.FC = () => {
                 startDate: dayjs(values.startDate).format("YYYY-MM-DD"),
                 endDate: dayjs(values.endDate).format("YYYY-MM-DD"),
                 categoryId: Number(values.categoryId),
+<<<<<<< HEAD
+                // Mã hợp đồng được sinh tự động (giao diện + backend fallback)
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                 code: values.code,
                 customerId: values.customerId,
                 type: values.type,
                 dailyProfit: Number(values.dailyProfit),
+<<<<<<< HEAD
+                stockQty: Number(values.stockQty || 1),
+                description: normalizeDescription(values.description),
+=======
                 stockQty: Number(values.stockQty),
                 description: values.description || "",
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                 imageIds
             };
 

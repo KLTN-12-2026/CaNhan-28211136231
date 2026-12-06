@@ -14,6 +14,11 @@
 
 # production
 /build
+/dist
+
+# local dev logs
+dev.log
+dev.err
 
 # misc
 .DS_Store

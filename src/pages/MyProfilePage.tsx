@@ -1,22 +1,71 @@
 import authApi from "@/api/authApi";
 import fileApi from "@/api/filesApi";
+<<<<<<< HEAD
+import usersApi from "@/api/usersApi";
+import { getImageUrl } from "@/lib/imageUtils";
+import { UserProfile } from "@/type/user.type";
+import {
+    EditOutlined,
+    EyeInvisibleOutlined,
+    EyeTwoTone,
+    LockOutlined,
+    MailOutlined,
+    SaveOutlined,
+    UploadOutlined,
+    UserOutlined
+} from "@ant-design/icons";
+import {
+    Avatar,
+    Button,
+    Card,
+    Col,
+    Flex,
+    Form,
+    Input,
+    message,
+    Row,
+    Select,
+    Spin,
+    Typography,
+    Upload
+} from "antd";
+=======
 import { getImageUrl } from "@/lib/imageUtils";
 import { UserProfile } from "@/type/user.type";
 import { EditOutlined, MailOutlined, SaveOutlined, UploadOutlined, UserOutlined } from "@ant-design/icons";
 import { Avatar, Button, Card, Col, Form, Input, message, Row, Select, Spin, Typography, Upload } from "antd";
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import React, { useEffect, useState } from "react";
 
 const { Title, Text } = Typography;
 const { Option } = Select;
 
+<<<<<<< HEAD
+/** Trường đổi mật khẩu */
+interface ChangePasswordValues {
+    currentPassword: string;
+    newPassword: string;
+    confirmPassword: string;
+}
+
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 const MyProfilePage: React.FC = () => {
     const [isEditing, setIsEditing] = useState(false);
     const [avatarUrl, setAvatarUrl] = useState<string>("https://via.placeholder.com/150");
     const [cccdImage, setCccdImage] = useState<any[]>([]);
     const [form] = Form.useForm();
+<<<<<<< HEAD
+    const [passwordForm] = Form.useForm<ChangePasswordValues>();
     const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
+    const [changingPassword, setChangingPassword] = useState(false);
+=======
+    const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
     useEffect(() => {
         const fetchProfile = async () => {
@@ -64,6 +113,26 @@ const MyProfilePage: React.FC = () => {
 
     const handleEditToggle = () => setIsEditing((prev) => !prev);
 
+<<<<<<< HEAD
+    const handleChangePassword = async (values: ChangePasswordValues) => {
+        setChangingPassword(true);
+        try {
+            await usersApi.changeMyPassword(values.currentPassword, values.newPassword);
+            message.success("Đổi mật khẩu thành công!");
+            passwordForm.resetFields();
+        } catch (err: any) {
+            const errorText =
+                err?.response?.data?.message ||
+                err?.message ||
+                "Đổi mật khẩu thất bại. Vui lòng thử lại.";
+            message.error(errorText);
+        } finally {
+            setChangingPassword(false);
+        }
+    };
+
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     const handleSave = async () => {
         try {
             const values = await form.validateFields();
@@ -108,10 +177,11 @@ const MyProfilePage: React.FC = () => {
         <div className="my-profile-page" style={{ padding: 20 }}>
             <Card
                 style={{
-                    borderRadius: 16,
+                    borderRadius: 20,
                     maxWidth: 900,
                     margin: "0 auto",
-                    boxShadow: "0 4px 20px rgba(0,0,0,0.05)"
+                    border: "1px solid rgba(20,17,15,0.08)",
+                    boxShadow: "0 20px 56px -36px rgba(20,17,15,0.55)"
                 }}
             >
                 <Row gutter={[32, 32]} align="middle" justify="center">
@@ -131,7 +201,7 @@ const MyProfilePage: React.FC = () => {
                             />
                         </Upload>
                         <div style={{ marginTop: 12 }}>
-                            <Title level={5} style={{ marginBottom: 0 }}>
+                            <Title level={5} style={{ marginBottom: 0, fontWeight: 600 }}>
                                 {userProfile.name}
                             </Title>
                             <Text type="secondary">{userProfile.email}</Text>
@@ -254,6 +324,138 @@ const MyProfilePage: React.FC = () => {
                     </Col>
                 </Row>
             </Card>
+<<<<<<< HEAD
+
+            {/* Đổi mật khẩu */}
+            <Card
+                style={{
+                    borderRadius: 20,
+                    maxWidth: 900,
+                    margin: "24px auto 0",
+                    border: "1px solid rgba(20,17,15,0.08)",
+                    boxShadow: "0 20px 56px -36px rgba(20,17,15,0.55)"
+                }}
+            >
+                <Row gutter={[32, 24]} align="middle">
+                    <Col xs={24} md={7}>
+                        <Flex vertical gap={8}>
+                            <Flex align="center" gap={10}>
+                                <span className="my-profile-page__lock-icon">
+                                    <LockOutlined />
+                                </span>
+                                <Title level={5} style={{ margin: 0, fontWeight: 600 }}>
+                                    Đổi mật khẩu
+                                </Title>
+                            </Flex>
+                            <Text type="secondary" style={{ fontSize: 13, lineHeight: 1.7 }}>
+                                Mật khẩu được lưu ở dạng mã hoá BCrypt. Hãy dùng mật khẩu mạnh và không
+                                chia sẻ cho bất kỳ ai.
+                            </Text>
+                        </Flex>
+                    </Col>
+
+                    <Col xs={24} md={17}>
+                        <Form<ChangePasswordValues>
+                            form={passwordForm}
+                            layout="vertical"
+                            requiredMark={false}
+                            onFinish={handleChangePassword}
+                        >
+                            <Row gutter={[16, 0]}>
+                                <Col xs={24} lg={8}>
+                                    <Form.Item
+                                        label="Mật khẩu hiện tại"
+                                        name="currentPassword"
+                                        rules={[
+                                            {
+                                                required: true,
+                                                message: "Vui lòng nhập mật khẩu hiện tại"
+                                            }
+                                        ]}
+                                    >
+                                        <Input.Password
+                                            prefix={<LockOutlined />}
+                                            placeholder="••••••••"
+                                            iconRender={(visible) =>
+                                                visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />
+                                            }
+                                        />
+                                    </Form.Item>
+                                </Col>
+
+                                <Col xs={24} lg={8}>
+                                    <Form.Item
+                                        label="Mật khẩu mới"
+                                        name="newPassword"
+                                        rules={[
+                                            {
+                                                required: true,
+                                                message: "Vui lòng nhập mật khẩu mới"
+                                            },
+                                            {
+                                                min: 8,
+                                                message: "Mật khẩu mới tối thiểu 8 ký tự!"
+                                            }
+                                        ]}
+                                    >
+                                        <Input.Password
+                                            prefix={<LockOutlined />}
+                                            placeholder="••••••••"
+                                            iconRender={(visible) =>
+                                                visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />
+                                            }
+                                        />
+                                    </Form.Item>
+                                </Col>
+
+                                <Col xs={24} lg={8}>
+                                    <Form.Item
+                                        label="Xác nhận mật khẩu mới"
+                                        name="confirmPassword"
+                                        dependencies={["newPassword"]}
+                                        rules={[
+                                            {
+                                                required: true,
+                                                message: "Vui lòng xác nhận mật khẩu mới"
+                                            },
+                                            ({ getFieldValue }) => ({
+                                                validator(_, value) {
+                                                    if (!value || getFieldValue("newPassword") === value) {
+                                                        return Promise.resolve();
+                                                    }
+                                                    return Promise.reject(
+                                                        new Error("Mật khẩu không khớp!")
+                                                    );
+                                                }
+                                            })
+                                        ]}
+                                    >
+                                        <Input.Password
+                                            prefix={<LockOutlined />}
+                                            placeholder="••••••••"
+                                            iconRender={(visible) =>
+                                                visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />
+                                            }
+                                        />
+                                    </Form.Item>
+                                </Col>
+                            </Row>
+
+                            <Button
+                                type="primary"
+                                htmlType="submit"
+                                icon={<LockOutlined />}
+                                loading={changingPassword}
+                                style={{ borderRadius: 999, fontWeight: 600, paddingInline: 24 }}
+                            >
+                                Đổi mật khẩu
+                            </Button>
+                        </Form>
+                    </Col>
+                </Row>
+            </Card>
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
         </div>
     );
 };

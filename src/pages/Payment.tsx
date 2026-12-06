@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+import { PRICE_FONT_FAMILY } from "@/lib/pricing";
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import { Button, Card, Col, Form, Input, Row, Select, Space, Typography } from "antd";
 import React, { useMemo } from "react";
 
@@ -60,17 +64,33 @@ const PaymentPage: React.FC = () => {
                             <img src={item.image} alt={item.name} className="product-image" />
                             <div className="product-info">
                                 <Text strong>{item.name}</Text>
+<<<<<<< HEAD
+                                <Text type="secondary" style={{ fontFamily: PRICE_FONT_FAMILY }}>
+                                    {item.price.toLocaleString()} vnd
+                                </Text>
+                            </div>
+                            <div className="product-details">
+                                <Text>Số lượng: {item.quantity}</Text>
+                                <Text type="secondary" style={{ fontFamily: PRICE_FONT_FAMILY }}>
+                                    Tổng: {(item.price * item.quantity).toLocaleString()} vnd
+                                </Text>
+=======
                                 <Text type="secondary">{item.price.toLocaleString()} vnd</Text>
                             </div>
                             <div className="product-details">
                                 <Text>Số lượng: {item.quantity}</Text>
                                 <Text type="secondary">Tổng: {(item.price * item.quantity).toLocaleString()} vnd</Text>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                             </div>
                         </div>
                     ))}
                     <div className="order-total">
                         <Text strong>Tổng cộng</Text>
+<<<<<<< HEAD
+                        <Text strong className="total-price" style={{ fontFamily: PRICE_FONT_FAMILY }}>
+=======
                         <Text strong className="total-price">
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                             {totalPrice.toLocaleString()} vnd
                         </Text>
                     </div>
