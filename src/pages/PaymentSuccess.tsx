@@ -10,11 +10,24 @@ const PaymentSuccess = () => {
     const navigate = useNavigate();
     const orderId = searchParams.get("orderId");
     const sessionId = searchParams.get("session_id");
+<<<<<<< HEAD
+    /** "extension" khi đây là thanh toán phí gia hạn hợp đồng */
+    const paymentType = searchParams.get("type");
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
     const { useGetOrderStatus } = useOrder();
     const { data: statusData, isLoading: isPolling } = useGetOrderStatus(Number(orderId));
 
+<<<<<<< HEAD
+    const paymentStatus = statusData?.paymentStatus;
+    const isVerifying = isPolling || (!paymentStatus && !!orderId);
+
+    // Thanh toán thành công khi paymentStatus = SUCCESS
+    const isSuccess = paymentStatus === "SUCCESS";
+=======
     const isVerifying = isPolling || (statusData && statusData.status === "PENDING");
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
     if (isVerifying) {
         return (
@@ -38,15 +51,25 @@ const PaymentSuccess = () => {
         );
     }
 
+<<<<<<< HEAD
+=======
     const isSuccess = statusData?.status === "PAID" || !orderId; // Default to success if no orderId (legacy/manual check)
 
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     return (
         <div style={{ padding: "40px 20px", maxWidth: 800, margin: "0 auto" }}>
-            <Card bordered={false} style={{ boxShadow: "0 4px 12px rgba(0,0,0,0.08)", borderRadius: 12 }}>
+            <Card
+                bordered={false}
+                style={{
+                    boxShadow: "0 20px 56px -36px rgba(20,17,15,0.55)",
+                    borderRadius: 20,
+                    border: "1px solid rgba(20,17,15,0.08)"
+                }}
+            >
                 <Result
                     status={isSuccess ? "success" : "error"}
                     title={
-                        <span style={{ fontSize: 28, fontWeight: 700 }}>
+                        <span style={{ fontSize: 28, fontWeight: 600, fontFamily: "var(--lux-font-display)" }}>
                             {isSuccess ? "Thanh toán thành công!" : "Thanh toán thất bại"}
                         </span>
                     }
@@ -54,7 +77,13 @@ const PaymentSuccess = () => {
                         <Space direction="vertical" style={{ width: "100%", marginTop: 10 }}>
                             <Text style={{ fontSize: 16 }}>
                                 {isSuccess
+<<<<<<< HEAD
+                                    ? paymentType === "extension"
+                                        ? "Thanh toán phí gia hạn thành công. Ngày bắt đầu và ngày kết thúc hợp đồng đã được cập nhật."
+                                        : "Cảm ơn bạn đã mua sắm. Đơn hàng của bạn đang được hệ thống xử lý."
+=======
                                     ? "Cảm ơn bạn đã mua sắm. Đơn hàng của bạn đang được hệ thống xử lý."
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                     : "Có lỗi xảy ra trong quá trình thanh toán. Vui lòng kiểm tra lại."}
                             </Text>
                             {orderId && <Text type="secondary">Mã đơn hàng: #{orderId}</Text>}
@@ -71,8 +100,28 @@ const PaymentSuccess = () => {
                             key="home"
                             size="large"
                             icon={<HomeOutlined />}
+<<<<<<< HEAD
+                            onClick={() => navigate(paymentType === "extension" ? "/my-products" : "/")}
+                            style={{ borderRadius: 999, height: 46, fontWeight: 700 }}
+                        >
+                            {paymentType === "extension" ? "Về sản phẩm của tôi" : "Về trang chủ"}
+                        </Button>,
+                        ...(paymentType === "extension"
+                            ? []
+                            : [
+                                  <Button
+                                      key="orders"
+                                      size="large"
+                                      icon={<ShoppingCartOutlined />}
+                                      onClick={() => navigate("/orders")}
+                                      style={{ borderRadius: 999, height: 46 }}
+                                  >
+                                      Xem đơn hàng
+                                  </Button>
+                              ])
+=======
                             onClick={() => navigate("/")}
-                            style={{ borderRadius: 6, height: 45 }}
+                            style={{ borderRadius: 999, height: 46, fontWeight: 700 }}
                         >
                             Về trang chủ
                         </Button>,
@@ -81,10 +130,11 @@ const PaymentSuccess = () => {
                             size="large"
                             icon={<ShoppingCartOutlined />}
                             onClick={() => navigate("/orders")}
-                            style={{ borderRadius: 6, height: 45 }}
+                            style={{ borderRadius: 999, height: 46 }}
                         >
                             Xem đơn hàng
                         </Button>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                     ]}
                 />
             </Card>

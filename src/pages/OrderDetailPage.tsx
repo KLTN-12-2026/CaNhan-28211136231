@@ -199,7 +199,7 @@ const OrderDetailPage = () => {
             <Flex align="center" justify="space-between" style={{ marginBottom: 32 }}>
                 <Flex vertical gap={4}>
                     <Flex align="center" gap={12}>
-                        <Title level={3} style={{ margin: 0 }}>
+                        <Title level={3} style={{ margin: 0, fontWeight: 600, fontFamily: "var(--lux-font-display)" }}>
                             Mã đơn hàng: #{order.orderId || order.orderCode || order.id}
                         </Title>
                         <Tag
@@ -239,11 +239,12 @@ const OrderDetailPage = () => {
                         <Card
                             bordered={false}
                             style={{
-                                borderRadius: 20,
-                                boxShadow: "0 4px 20px rgba(0,0,0,0.03)"
-                            }}
-                            bodyStyle={{ padding: "24px 0" }}
-                        >
+                            borderRadius: 20,
+                            boxShadow: "0 16px 44px -32px rgba(20,17,15,0.5)",
+                            border: "1px solid rgba(20,17,15,0.07)"
+                        }}
+                        bodyStyle={{ padding: "24px 0" }}
+                    >
                             <Title level={5} style={{ padding: "0 24px", marginBottom: 20 }}>
                                 Danh sách sản phẩm
                             </Title>
@@ -262,10 +263,10 @@ const OrderDetailPage = () => {
                                         <Text strong>0 VND</Text>
                                     </Flex>
                                     <Flex justify="space-between" style={{ width: 280, marginTop: 8 }}>
-                                        <Title level={4} style={{ margin: 0 }}>
+                                        <Title level={4} style={{ margin: 0, fontWeight: 600 }}>
                                             Tổng thanh toán:
                                         </Title>
-                                        <Title level={4} style={{ margin: 0, color: "#ff4d4f" }}>
+                                        <Title level={4} style={{ margin: 0, color: "#8d6b36" }}>
                                             {formatCurrency(order.totalAmount)} VND
                                         </Title>
                                     </Flex>
@@ -279,8 +280,9 @@ const OrderDetailPage = () => {
                                 bordered={false}
                                 style={{
                                     borderRadius: 20,
-                                    boxShadow: "0 4px 20px rgba(0,0,0,0.03)",
-                                    background: "#fafafa"
+                                    boxShadow: "0 16px 44px -32px rgba(20,17,15,0.5)",
+                                    border: "1px solid rgba(20,17,15,0.07)",
+                                    background: "#faf7f1"
                                 }}
                             >
                                 <Space align="start">
@@ -309,10 +311,11 @@ const OrderDetailPage = () => {
                             bordered={false}
                             style={{
                                 borderRadius: 20,
-                                boxShadow: "0 4px 20px rgba(0,0,0,0.03)"
+                                boxShadow: "0 16px 44px -32px rgba(20,17,15,0.5)",
+                                border: "1px solid rgba(20,17,15,0.07)"
                             }}
                         >
-                            <Descriptions column={1} labelStyle={{ color: "#8c8c8c" }}>
+                            <Descriptions column={1} labelStyle={{ color: "#6d6459" }}>
                                 <Descriptions.Item label="Người nhận">
                                     <Text strong>{order.shippingName}</Text>
                                 </Descriptions.Item>
@@ -335,7 +338,8 @@ const OrderDetailPage = () => {
                             bordered={false}
                             style={{
                                 borderRadius: 20,
-                                boxShadow: "0 4px 20px rgba(0,0,0,0.03)"
+                                boxShadow: "0 16px 44px -32px rgba(20,17,15,0.5)",
+                                border: "1px solid rgba(20,17,15,0.07)"
                             }}
                         >
                             <Flex vertical gap={12}>
@@ -365,8 +369,8 @@ const OrderDetailPage = () => {
                                 bordered={false}
                                 style={{
                                     borderRadius: 20,
-                                    boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
-                                    border: `1px solid ${token.colorPrimary}22`
+                                    boxShadow: "0 16px 44px -32px rgba(20,17,15,0.5)",
+                                    border: `1px solid ${token.colorPrimary}33`
                                 }}
                             >
                                 <Space direction="vertical" style={{ width: "100%" }}>

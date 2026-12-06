@@ -1,3 +1,4 @@
+import { errorMessage } from "@/lib/errorMessage";
 import chatApi, { CreateAccountResult, OrderBrief, OrderResult, ProfileResult } from "@/api/chatApi";
 import filesApi from "@/api/filesApi";
 import useAuth from "@/hooks/useAuth";
@@ -18,6 +19,22 @@ import robotIcon from "../assets/images/ai-robot-icon.png";
 
 const { Text } = Typography;
 
+<<<<<<< HEAD
+// Nhãn tiếng Việt cho các trường AI trích xuất từ CCCD
+const EXTRACTED_LABELS: Record<string, string> = {
+    id_number: "Số CCCD",
+    full_name: "Họ và tên",
+    date_of_birth: "Ngày sinh",
+    gender: "Giới tính",
+    place_of_residence: "Nơi thường trú",
+    place_of_origin: "Nơi cấp",
+    email: "Email",
+    phone: "Số điện thoại",
+    username: "Tên đăng nhập"
+};
+
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 // Helper: Format Currency to VND
 const formatVND = (amount: number | string | undefined | null) => {
     const value = typeof amount === "string" ? parseFloat(amount) : amount;
@@ -109,11 +126,11 @@ const AIAgent: React.FC = () => {
                         };
                         const aiMsg: Message = {
                             id: time.getTime() * 2 + index + 1,
-                            text: item.aiResponse.data.reply,
+                            text: errorMessage(item.aiResponse?.data?.reply),
                             sender: "ai",
                             timestamp: time,
-                            type: item.aiResponse.data.intent,
-                            data: item.aiResponse.data.result
+                            type: item.aiResponse?.data?.intent,
+                            data: item.aiResponse?.data?.result
                         };
                         mappedMessages.push(userMsg, aiMsg);
                     });
@@ -161,7 +178,9 @@ const AIAgent: React.FC = () => {
 
             // Upload image first if it exists
             if (currentImageFile) {
-                const uploadRes = await filesApi.upload(currentImageFile);
+                const uploadRes = await (isAuthenticated
+                    ? filesApi.upload(currentImageFile)
+                    : chatApi.uploadIdentityImage(currentImageFile));
                 fileUrl = uploadRes.url;
             }
 
@@ -185,7 +204,7 @@ const AIAgent: React.FC = () => {
             message.error("Đã có lỗi xảy ra khi kết nối với máy chủ AI.");
             const errorMsg: Message = {
                 id: Date.now() + 1,
-                text: "Hệ thống AI hiện đang xử lý nhiều yêu cầu hoặc không phản hồi. Vui lòng thử lại sau ít phút.",
+                text: errorMessage(error),
                 sender: "ai",
                 timestamp: new Date()
             };
@@ -401,7 +420,12 @@ const AIAgent: React.FC = () => {
                                                                 <Flex vertical gap={2} style={{ paddingLeft: 12 }}>
                                                                     {Object.entries(val).map(([k, v]) => (
                                                                         <div key={k}>
+<<<<<<< HEAD
+                                                                            <Text strong>{EXTRACTED_LABELS[k] ?? k}:</Text>{" "}
+                                                                            {renderValue(v)}
+=======
                                                                             <Text strong>{k}:</Text> {renderValue(v)}
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                                                         </div>
                                                                     ))}
                                                                 </Flex>
@@ -420,7 +444,12 @@ const AIAgent: React.FC = () => {
                                                             return null;
                                                         return (
                                                             <div key={key}>
+<<<<<<< HEAD
+                                                                <Text strong>{EXTRACTED_LABELS[key] ?? key}:</Text>{" "}
+                                                                {renderValue(value)}
+=======
                                                                 <Text strong>{key}:</Text> {renderValue(value)}
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                                             </div>
                                                         );
                                                     });
@@ -428,6 +457,43 @@ const AIAgent: React.FC = () => {
                                             </Flex>
                                         )}
 
+<<<<<<< HEAD
+                                    {/* 4b. CREATE_ACCOUNT: yêu cầu bổ sung số điện thoại và email */}
+                                    {item.type === "CREATE_ACCOUNT" &&
+                                        item.data &&
+                                        !(item.data as CreateAccountResult).username &&
+                                        Array.isArray((item.data as CreateAccountResult).missingFields) &&
+                                        (item.data as CreateAccountResult).missingFields!.some(
+                                            (f) => f === "phone" || f === "email"
+                                        ) && (
+                                            <Flex
+                                                vertical
+                                                gap={4}
+                                                style={{
+                                                    marginTop: 8,
+                                                    background: "#fffbe6",
+                                                    padding: 12,
+                                                    borderRadius: 8,
+                                                    border: "1px solid #ffe58f"
+                                                }}
+                                            >
+                                                <Text strong style={{ marginBottom: 2, color: "#874d00" }}>
+                                                    Thông tin còn thiếu:
+                                                </Text>
+                                                {(item.data as CreateAccountResult).missingFields!.map((field) => (
+                                                    <Text key={field} style={{ color: "#874d00" }}>
+                                                        • {EXTRACTED_LABELS[field] ?? field}
+                                                    </Text>
+                                                ))}
+                                                <Text style={{ color: "#874d00", fontSize: 12 }}>
+                                                    Vui lòng nhập thông tin trên vào khung chat, AI sẽ tiến hành tạo
+                                                    tài khoản.
+                                                </Text>
+                                            </Flex>
+                                        )}
+
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                     {/* 5. ORDER type: show order list */}
                                     {item.type === "ORDER" && item.data?.orders && (
                                         <Flex vertical gap={12} style={{ width: "100%", marginTop: 8 }}>

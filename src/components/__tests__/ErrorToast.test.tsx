@@ -29,6 +29,14 @@ describe("ErrorToast", () => {
         expect(screen.getByText("Lỗi")).toBeInTheDocument();
     });
 
+    it("renders structured AI errors without crashing React", () => {
+        render(<ErrorToast />);
+        act(() => {
+            errorEmitter.emit({ message: { code: "AI_QUOTA_EXCEEDED", message: "AI quota exhausted" } as any, fullDetail: "{}" });
+        });
+        expect(screen.getByText("AI quota exhausted")).toBeInTheDocument();
+    });
+
     it("dismisses toast when close button clicked", async () => {
         vi.useFakeTimers();
         render(<ErrorToast />);

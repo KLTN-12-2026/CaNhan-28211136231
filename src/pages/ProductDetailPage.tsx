@@ -1,20 +1,37 @@
 import { useCart } from "@/hooks/useCart";
+<<<<<<< HEAD
+import useAuth from "@/hooks/useAuth";
+import { useProduct, useRelatedProducts } from "@/hooks/useProduct";
+import { parseDescriptionBullets } from "@/lib/description";
+import { PRICE_FONT_FAMILY, PRICE_TYPE_LABEL, getProductPrice, getProductPriceType } from "@/lib/pricing";
+import {
+    ArrowLeftOutlined,
+    CheckCircleOutlined,
+    InfoCircleOutlined,
+=======
 import { useProduct, useRelatedProducts } from "@/hooks/useProduct";
 import {
     ArrowLeftOutlined,
     CheckCircleOutlined,
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     SafetyCertificateOutlined,
     ShoppingCartOutlined,
     ThunderboltOutlined
 } from "@ant-design/icons";
 import {
+<<<<<<< HEAD
+=======
     Badge,
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     Breadcrumb,
     Button,
     Col,
     Descriptions,
     Flex,
+<<<<<<< HEAD
+=======
     InputNumber,
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     message,
     Row,
     Spin,
@@ -25,12 +42,19 @@ import {
 import React, { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
+<<<<<<< HEAD
+const { Title, Text } = Typography;
+=======
 const { Title, Text, Paragraph } = Typography;
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
 const ProductDetailPage: React.FC = () => {
     const { id } = useParams();
     const navigate = useNavigate();
+<<<<<<< HEAD
+=======
     const [quantity, setQuantity] = useState(1);
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const [messageApi, contextHolder] = message.useMessage();
     const { token } = theme.useToken();
@@ -38,6 +62,13 @@ const ProductDetailPage: React.FC = () => {
     const { data: product, isLoading, isError } = useProduct(Number(id));
     const { data: relatedPage, isLoading: isLoadingRelated } = useRelatedProducts(Number(id), 1, 5);
     const { addToCart, isAdding } = useCart();
+<<<<<<< HEAD
+    const { currentUser } = useAuth();
+
+    /** Mô tả sản phẩm tách thành từng gạch đầu dòng */
+    const descriptionBullets = parseDescriptionBullets(product?.description);
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
     const handleAddToCart = () => {
         if (!product) return;
@@ -47,10 +78,17 @@ const ProductDetailPage: React.FC = () => {
             return;
         }
         addToCart(
+<<<<<<< HEAD
+            { productId: product.id, quantity: 1 },
+            {
+                onSuccess: () => {
+                    messageApi.success(`Đã thêm ${product.name} vào giỏ hàng!`);
+=======
             { productId: product.id, quantity },
             {
                 onSuccess: () => {
                     messageApi.success(`Đã thêm ${quantity} ${product.name} vào giỏ hàng!`);
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                 },
                 onError: () => {
                     messageApi.error("Có lỗi xảy ra, vui lòng thử lại sau.");
@@ -68,7 +106,11 @@ const ProductDetailPage: React.FC = () => {
         }
 
         try {
+<<<<<<< HEAD
+            await addToCart({ productId: product.id, quantity: 1 });
+=======
             await addToCart({ productId: product.id, quantity });
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
             navigate("/checkout");
         } catch (error) {
             // Error is handled by axiosClient/errorEmitter already, but we can add specific handling here if needed
@@ -95,8 +137,23 @@ const ProductDetailPage: React.FC = () => {
     const isOutOfStock = (product.availableQty ?? product.stockQty) <= 0 || product.status === "SOLD_OUT";
     const mainImageUrl = selectedImage || product?.images?.[0]?.url || product?.image;
 
+<<<<<<< HEAD
+    // Giá hiển thị phụ thuộc vào trạng thái sản phẩm và vai trò người đang xem:
+    // - Đang thế chấp: Tổng tiền chuộc
+    // - Đang thanh lý: chủ thế chấp mua với giá chuộc, người khác mua với giá đăng thanh lý
+    const displayPrice = getProductPrice(product, currentUser?.id);
+    const priceType = getProductPriceType(product, currentUser?.id);
+    const priceLabel = PRICE_TYPE_LABEL[priceType];
+
+    return (
+        <div
+            className="product-detail-container"
+            style={{ maxWidth: 1400, margin: "0 auto", padding: "24px" }}
+        >
+=======
     return (
         <div className="product-detail-container" style={{ maxWidth: 1400, margin: "0 auto", padding: "24px" }}>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
             {contextHolder}
 
             {/* Breadcrumb Navigation */}
@@ -123,14 +180,19 @@ const ProductDetailPage: React.FC = () => {
                                             onClick={() => setSelectedImage(img.url)}
                                             style={{
                                                 border: isActive
+<<<<<<< HEAD
                                                     ? `2px solid ${token.colorPrimary}`
-                                                    : "1px solid #f0f0f0",
+                                                    : "1px solid rgba(20,17,15,0.1)",
+=======
+                                    ? `2px solid ${token.colorPrimary}`
+                                    : "1px solid rgba(20,17,15,0.1)",
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                                 borderRadius: 12,
                                                 cursor: "pointer",
                                                 overflow: "hidden",
                                                 padding: 2,
                                                 transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                                                boxShadow: isActive ? `0 0 10px ${token.colorPrimary}40` : "none",
+                                                boxShadow: isActive ? `0 0 12px ${token.colorPrimary}40` : "none",
                                                 transform: isActive ? "scale(1.05)" : "scale(1)"
                                             }}
                                         >
@@ -153,12 +215,12 @@ const ProductDetailPage: React.FC = () => {
                         <Col span={20}>
                             <div
                                 style={{
-                                    background: "#fff",
+                                    background: "#fffdfa",
                                     borderRadius: 20,
                                     padding: 20,
                                     textAlign: "center",
-                                    boxShadow: "0 8px 30px rgba(0,0,0,0.06)",
-                                    border: "1px solid #f0f0f0",
+                                    boxShadow: "0 20px 60px -36px rgba(20,17,15,0.55)",
+                                    border: "1px solid rgba(20,17,15,0.08)",
                                     position: "relative",
                                     overflow: "hidden",
                                     minHeight: 500,
@@ -200,14 +262,27 @@ const ProductDetailPage: React.FC = () => {
                                     >
                                         <span
                                             style={{
-                                                background: "#1c1c1c",
-                                                color: "#fff",
+<<<<<<< HEAD
+                                                background: "#14110f",
+                                                color: "#d8b978",
                                                 fontSize: 22,
                                                 fontWeight: 900,
                                                 padding: "10px 28px",
                                                 borderRadius: 14,
-                                                letterSpacing: "0.04em",
+                                                letterSpacing: "0.14em",
+                                                textTransform: "uppercase",
                                                 boxShadow: "0 4px 20px rgba(0,0,0,0.4)"
+=======
+                                            background: "#14110f",
+                                            color: "#d8b978",
+                                            fontSize: 22,
+                                            fontWeight: 900,
+                                            padding: "10px 28px",
+                                            borderRadius: 14,
+                                            letterSpacing: "0.14em",
+                                            textTransform: "uppercase",
+                                            boxShadow: "0 4px 20px rgba(0,0,0,0.4)"
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                             }}
                                         >
                                             Hết hàng
@@ -231,7 +306,11 @@ const ProductDetailPage: React.FC = () => {
 
                 {/* Right Column: Product Info */}
                 <Col xs={24} lg={12}>
+<<<<<<< HEAD
+                    <div className="product-header product-detail-typography">
+=======
                     <div className="product-header">
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                         <Tag color="blue" style={{ marginBottom: 12, borderRadius: 20 }}>
                             {product.category?.name || "Chưa phân loại"}
                         </Tag>
@@ -239,20 +318,51 @@ const ProductDetailPage: React.FC = () => {
                             level={1}
                             style={{
                                 fontSize: 32,
-                                fontWeight: 800,
-                                color: "#1a1a1a",
-                                marginBottom: 16
+                                fontWeight: 600,
+                                color: "#1b1714",
+                                marginBottom: 16,
+<<<<<<< HEAD
+                                fontFamily: PRICE_FONT_FAMILY,
+=======
+                                fontFamily: "var(--lux-font-display)",
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
+                                letterSpacing: "-0.02em"
                             }}
                         >
                             {product.name}
                         </Title>
 
+<<<<<<< HEAD
+                        <Flex align="center" gap={16} style={{ marginBottom: 24 }} wrap>
+=======
                         <Flex align="center" gap={16} style={{ marginBottom: 24 }}>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                             <Text
                                 style={{
                                     fontSize: 36,
-                                    fontWeight: 900,
-                                    color: token.colorPrimary
+                                    fontWeight: 700,
+                                    color: "#8d6b36",
+<<<<<<< HEAD
+                                    fontFamily: PRICE_FONT_FAMILY,
+                                    letterSpacing: "-0.02em"
+                                }}
+                            >
+                                {displayPrice.toLocaleString()} <small>vnđ</small>
+                            </Text>
+                            {priceType !== "ORIGINAL" && (
+                                <Tag
+                                    color={priceType === "LIQUIDATION" ? "red" : "gold"}
+                                    icon={<InfoCircleOutlined />}
+                                    style={{ borderRadius: 999, padding: "2px 12px", marginInlineEnd: 0 }}
+                                >
+                                    {priceLabel}
+                                </Tag>
+                            )}
+                        </Flex>
+
+=======
+                                    fontFamily: "var(--lux-font-display)",
+                                    letterSpacing: "-0.02em"
                                 }}
                             >
                                 {product.price.toLocaleString()} <small>vnđ</small>
@@ -262,15 +372,16 @@ const ProductDetailPage: React.FC = () => {
                         <Paragraph
                             style={{
                                 fontSize: 16,
-                                color: "#666",
+                                color: "#6d6459",
                                 marginBottom: 24,
-                                lineHeight: 1.6
+                                lineHeight: 1.75
                             }}
                         >
                             {product.description ||
-                                "Sản phẩm chính hãng với mức giá cạnh tranh nhất trên thị trường. Bảo hành uy tín từ hệ thống Thảo Quyên."}
+                                "Sản phẩm chính hãng với mức giá cạnh tranh nhất trên thị trường. Bảo hành uy tín từ hệ thống Camdo Luxury."}
                         </Paragraph>
 
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                         <Descriptions
                             title="Thông tin chi tiết"
                             bordered
@@ -278,7 +389,7 @@ const ProductDetailPage: React.FC = () => {
                             size="small"
                             style={{ marginBottom: 32 }}
                             styles={{
-                                label: { width: 140, fontWeight: 600, background: "#fafafa" }
+                                label: { width: 140, fontWeight: 600, background: "#f2ece1" }
                             }}
                         >
                             <Descriptions.Item label="Mã sản phẩm">
@@ -286,6 +397,33 @@ const ProductDetailPage: React.FC = () => {
                                     {product.code}
                                 </Text>
                             </Descriptions.Item>
+<<<<<<< HEAD
+                            <Descriptions.Item label="Mô tả sản phẩm">
+                                {descriptionBullets.length > 0 ? (
+                                    <ul
+                                        style={{
+                                            margin: 0,
+                                            paddingInlineStart: 20,
+                                            lineHeight: 1.85,
+                                            color: "#6d6459"
+                                        }}
+                                    >
+                                        {descriptionBullets.map((line, index) => (
+                                            <li key={index} style={{ wordBreak: "break-word" }}>
+                                                {line}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                ) : (
+                                    <Text type="secondary">
+                                        Sản phẩm chính hãng với mức giá cạnh tranh nhất trên thị trường. Bảo
+                                        hành uy tín từ hệ thống Camdo Luxury.
+                                    </Text>
+                                )}
+                            </Descriptions.Item>
+                        </Descriptions>
+
+=======
                             <Descriptions.Item label="Tình trạng">
                                 <Badge
                                     status={!isOutOfStock ? "success" : "error"}
@@ -316,6 +454,7 @@ const ProductDetailPage: React.FC = () => {
                             </Flex>
                         </Flex>
 
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                         <Flex gap={16}>
                             <Button
                                 type="primary"
@@ -324,10 +463,14 @@ const ProductDetailPage: React.FC = () => {
                                 style={{
                                     height: 56,
                                     flex: 1,
-                                    fontSize: 18,
+                                    fontSize: 17,
                                     fontWeight: 700,
-                                    borderRadius: 14,
-                                    boxShadow: isOutOfStock ? "none" : `0 8px 20px ${token.colorPrimary}40`
+                                    borderRadius: 999,
+                                    letterSpacing: "0.03em",
+                                    background: "linear-gradient(135deg, #e3c68e, #b99256)",
+                                    color: "#14110f",
+                                    border: "none",
+                                    boxShadow: isOutOfStock ? "none" : "0 14px 30px -16px rgba(185,146,86,0.9)"
                                 }}
                                 onClick={handleAddToCart}
                                 loading={isAdding}
@@ -336,17 +479,19 @@ const ProductDetailPage: React.FC = () => {
                                 {isOutOfStock ? "Hết hàng" : "Thêm vào giỏ hàng"}
                             </Button>
                             <Button
-                                danger
                                 size="large"
                                 type="primary"
                                 style={{
                                     height: 56,
                                     flex: 1,
-                                    fontSize: 18,
+                                    fontSize: 17,
                                     fontWeight: 700,
-                                    borderRadius: 14,
-                                    background: isOutOfStock ? undefined : "#ff4d4f",
-                                    boxShadow: isOutOfStock ? "none" : "0 8px 20px rgba(255, 77, 79, 0.4)"
+                                    borderRadius: 999,
+                                    letterSpacing: "0.03em",
+                                    background: "#14110f",
+                                    color: "#d8b978",
+                                    border: "1px solid rgba(185,146,86,0.5)",
+                                    boxShadow: isOutOfStock ? "none" : "0 14px 30px -16px rgba(20,17,15,0.8)"
                                 }}
                                 disabled={isOutOfStock}
                                 onClick={handleBuyNow}
@@ -360,26 +505,26 @@ const ProductDetailPage: React.FC = () => {
                         <div
                             style={{
                                 marginTop: 40,
-                                borderTop: "1px solid #f0f0f0",
+                                borderTop: "1px solid rgba(20,17,15,0.09)",
                                 paddingTop: 24
                             }}
                         >
                             <Row gutter={[16, 16]}>
                                 <Col span={8}>
                                     <Flex vertical align="center" gap={8}>
-                                        <SafetyCertificateOutlined style={{ fontSize: 24, color: "#52c41a" }} />
+                                        <SafetyCertificateOutlined style={{ fontSize: 24, color: "#b99256" }} />
                                         <Text style={{ fontSize: 12, textAlign: "center" }}>Cam kết chính hãng</Text>
                                     </Flex>
                                 </Col>
                                 <Col span={8}>
                                     <Flex vertical align="center" gap={8}>
-                                        <ThunderboltOutlined style={{ fontSize: 24, color: "#faad14" }} />
+                                        <ThunderboltOutlined style={{ fontSize: 24, color: "#c08a3e" }} />
                                         <Text style={{ fontSize: 12, textAlign: "center" }}>Giao hàng nhanh</Text>
                                     </Flex>
                                 </Col>
                                 <Col span={8}>
                                     <Flex vertical align="center" gap={8}>
-                                        <CheckCircleOutlined style={{ fontSize: 24, color: "#1890ff" }} />
+                                        <CheckCircleOutlined style={{ fontSize: 24, color: "#8d6b36" }} />
                                         <Text style={{ fontSize: 12, textAlign: "center" }}>Bảo hành uy tín</Text>
                                     </Flex>
                                 </Col>
@@ -392,7 +537,7 @@ const ProductDetailPage: React.FC = () => {
             {/* Related Products Section */}
             <div style={{ marginTop: 80 }}>
                 <Flex justify="space-between" align="center" style={{ marginBottom: 32 }}>
-                    <Title level={2} style={{ margin: 0, fontWeight: 800 }}>
+                    <Title level={2} style={{ margin: 0, fontWeight: 600, fontFamily: "var(--lux-font-display)" }}>
                         Sản phẩm liên quan
                     </Title>
                     <Button type="link" onClick={() => navigate("/products")}>
@@ -419,21 +564,21 @@ const ProductDetailPage: React.FC = () => {
                                 >
                                     <div
                                         style={{
-                                            background: "#fff",
+                                            background: "#fffdfa",
                                             borderRadius: 16,
                                             overflow: "hidden",
                                             transition: "all 0.3s ease",
-                                            boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
+                                            boxShadow: "0 12px 36px -26px rgba(20,17,15,0.5)",
                                             height: "100%",
                                             display: "flex",
                                             flexDirection: "column",
-                                            border: "1px solid #f0f0f0"
+                                            border: "1px solid rgba(20,17,15,0.08)"
                                         }}
                                     >
                                         <div
                                             style={{
                                                 padding: "12px",
-                                                background: "#fcfcfc",
+                                                background: "#f2ece1",
                                                 height: 160,
                                                 display: "flex",
                                                 alignItems: "center",

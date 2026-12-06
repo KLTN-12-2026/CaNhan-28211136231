@@ -1,7 +1,11 @@
 import { useOrder } from "@/hooks/useOrder";
+<<<<<<< HEAD
+import { PRICE_FONT_FAMILY } from "@/lib/pricing";
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import { OrderDetailResponse, OrderStatus } from "@/type/order.type";
 import { CalendarOutlined, EyeOutlined } from "@ant-design/icons";
-import { Button, Card, Empty, Space, Table, Tag, Typography } from "antd";
+import { Button, Card, Empty, Flex, Space, Table, Tag, Typography } from "antd";
 import { useNavigate } from "react-router-dom";
 
 const { Title, Text } = Typography;
@@ -77,7 +81,11 @@ const OrdersPage = () => {
             dataIndex: "totalAmount",
             key: "totalAmount",
             render: (amount: number) => (
-                <Text strong style={{ color: "#ff4d4f" }}>
+<<<<<<< HEAD
+                <Text strong style={{ color: "#8d6b36", fontFamily: PRICE_FONT_FAMILY }}>
+=======
+                <Text strong style={{ color: "#8d6b36" }}>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                     {amount?.toLocaleString()} vnd
                 </Text>
             )
@@ -111,11 +119,21 @@ const OrdersPage = () => {
 
     return (
         <div style={{ padding: "40px 24px", maxWidth: 1200, margin: "0 auto" }}>
-            <Title level={2} style={{ marginBottom: 32 }}>
-                Đơn hàng của bạn
-            </Title>
+            <Flex vertical gap={6} style={{ marginBottom: 28 }}>
+                <Text className="lux-eyebrow">Lịch sử</Text>
+                <Title level={2} style={{ margin: 0, fontWeight: 600, fontFamily: "var(--lux-font-display)" }}>
+                    Đơn hàng của bạn
+                </Title>
+            </Flex>
 
-            <Card bordered={false} style={{ borderRadius: 16, boxShadow: "0 4px 20px rgba(0,0,0,0.05)" }}>
+            <Card
+                bordered={false}
+                style={{
+                    borderRadius: 18,
+                    border: "1px solid rgba(20,17,15,0.08)",
+                    boxShadow: "0 16px 44px -32px rgba(20,17,15,0.5)"
+                }}
+            >
                 <Table
                     columns={columns}
                     dataSource={Array.isArray(orders) ? orders : (orders as any)?.data || []}

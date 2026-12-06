@@ -1,12 +1,25 @@
+// [UI ONLY] Camdo Luxury — ProductsPage
 import { useCategories } from "@/hooks/useCategories";
+<<<<<<< HEAD
+import useAuth from "@/hooks/useAuth";
 import { useProducts } from "@/hooks/useProducts";
+import { getProductPrice, getProductPriceType, PRICE_FONT_FAMILY, PRICE_TYPE_LABEL } from "@/lib/pricing";
+=======
+import { useProducts } from "@/hooks/useProducts";
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import { Product } from "@/type/product.type";
 import { Alert, Button, Checkbox, Flex, Input, Pagination, Typography } from "antd";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+const { Title, Text } = Typography;
+
 const ProductsPage = () => {
     const { categories } = useCategories();
+<<<<<<< HEAD
+    const { currentUser } = useAuth();
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
     const [checkedCategories, setCheckedCategories] = useState<number[]>([]);
     const [searchText, setSearchText] = useState("");
@@ -37,7 +50,6 @@ const ProductsPage = () => {
         setCurrentPage(1);
     };
 
-    // if (isLoading) return <Spin tip="Loading products..." />;
     if (isError) return <Alert message="Error" description={(error as Error).message} type="error" />;
 
     const formatCurrency = (value: number) => {
@@ -48,28 +60,11 @@ const ProductsPage = () => {
     };
 
     return (
-        <div
-            className="product-page-container"
-            style={{
-                background: "#f8f9fa",
-                minHeight: "100vh",
-                padding: "40px 24px"
-            }}
-        >
-            <div
-                className="sidebar"
-                style={{
-                    background: "#fff",
-                    padding: "24px",
-                    borderRadius: 16,
-                    boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
-                    height: "fit-content"
-                }}
-            >
-                <div style={{ marginBottom: 32 }}>
-                    <Typography.Title level={5} style={{ marginBottom: 16 }}>
-                        Tìm kiếm
-                    </Typography.Title>
+        <div className="product-page-container lux-page">
+            {/* ---------------- Filter rail ---------------- */}
+            <aside className="lux-filter">
+                <div className="lux-filter__block">
+                    <Text className="lux-eyebrow">Tìm kiếm</Text>
                     <Input.Search
                         placeholder="Tên sản phẩm..."
                         value={searchText}
@@ -77,15 +72,14 @@ const ProductsPage = () => {
                             setSearchText(e.target.value);
                             setCurrentPage(1);
                         }}
+                        style={{ marginTop: 14 }}
                     />
                 </div>
 
-                <div style={{ marginBottom: 32 }}>
-                    <Typography.Title level={5} style={{ marginBottom: 16 }}>
-                        Loại sản phẩm
-                    </Typography.Title>
+                <div className="lux-filter__block">
+                    <Text className="lux-eyebrow">Loại sản phẩm</Text>
                     <Checkbox.Group style={{ width: "100%" }} value={checkedCategories} onChange={handleCategoryChange}>
-                        <Flex vertical gap={12}>
+                        <Flex vertical gap={12} style={{ marginTop: 14 }}>
                             {categories
                                 ?.filter((opt: any) => opt.isActive !== false)
                                 .map((opt: any) => (
@@ -97,27 +91,24 @@ const ProductsPage = () => {
                     </Checkbox.Group>
                 </div>
 
-                <Button block onClick={handleClearFilters} style={{ height: 40, borderRadius: 8, fontWeight: 500 }}>
+                <Button block onClick={handleClearFilters} className="lux-btn-ghost">
                     Xóa bộ lọc
                 </Button>
-            </div>
+            </aside>
 
-            <div className="content" style={{ paddingLeft: 24 }}>
-                <Flex justify="space-between" align="center" style={{ marginBottom: 24 }}>
-                    <Typography.Title level={3} style={{ margin: 0 }}>
-                        Sản phẩm đang thanh lý
-                    </Typography.Title>
-                    <Typography.Text type="secondary">{productsPage?.totalElements || 0} sản phẩm</Typography.Text>
+            {/* ---------------- Grid ---------------- */}
+            <div className="content">
+                <Flex justify="space-between" align="flex-end" style={{ marginBottom: 28 }} wrap gap={12}>
+                    <Flex vertical gap={6}>
+                        <Text className="lux-eyebrow">Danh mục</Text>
+                        <Title level={2} style={{ margin: 0, fontWeight: 600 }}>
+                            Sản phẩm đang thanh lý
+                        </Title>
+                    </Flex>
+                    <Text type="secondary">{productsPage?.totalElements || 0} sản phẩm</Text>
                 </Flex>
 
-                <div
-                    className="product-grid"
-                    style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-                        gap: "24px"
-                    }}
-                >
+                <div className="lux-product-grid">
                     {productsPage?.data?.map((product: Product) => {
                         const isOutOfStock =
                             (product.availableQty ?? product.stockQty) <= 0 || product.status === "SOLD_OUT";
@@ -131,25 +122,24 @@ const ProductsPage = () => {
                                 <div
                                     className={isOutOfStock ? undefined : "product-card-hover"}
                                     style={{
-                                        background: "#fff",
-                                        borderRadius: 20,
+                                        background: "#fffdfa",
+                                        borderRadius: 18,
                                         overflow: "hidden",
-                                        boxShadow: "0 2px 16px rgba(0,0,0,0.07)",
-                                        border: "1px solid rgba(0,0,0,0.06)",
+                                        boxShadow: "0 14px 40px -28px rgba(20,17,15,0.5)",
+                                        border: "1px solid rgba(20,17,15,0.09)",
                                         display: "flex",
                                         flexDirection: "column",
                                         height: "100%",
-                                        transition: "box-shadow 0.3s ease, transform 0.3s ease",
-                                        filter: isOutOfStock ? "grayscale(0.6)" : "none",
-                                        opacity: isOutOfStock ? 0.78 : 1
+                                        transition: "box-shadow 0.4s var(--lux-ease), transform 0.4s var(--lux-ease)",
+                                        filter: isOutOfStock ? "grayscale(0.65)" : "none",
+                                        opacity: isOutOfStock ? 0.72 : 1
                                     }}
                                 >
-                                    {/* ── Image block with full-bleed + gradient overlay ── */}
                                     <div
                                         style={{
                                             position: "relative",
-                                            height: 220,
-                                            background: "#f5f5f7",
+                                            height: 216,
+                                            background: "#f2ece1",
                                             overflow: "hidden"
                                         }}
                                     >
@@ -157,114 +147,58 @@ const ProductsPage = () => {
                                             src={
                                                 product.image && product.image !== "string"
                                                     ? product.image
-                                                    : "https://placehold.co/400x300/f5f5f7/b0b0b0?text=No+Image"
+                                                    : "https://placehold.co/400x300/f2ece1/b0a89a?text=No+Image"
                                             }
                                             alt={product.name}
                                             style={{
                                                 width: "100%",
                                                 height: "100%",
                                                 objectFit: "cover",
-                                                transition: "transform 0.55s ease",
+                                                transition: "transform 0.6s var(--lux-ease)",
                                                 display: "block"
                                             }}
                                             className="product-card-img"
                                         />
 
-                                        {/* soft bottom gradient so text overlaid later would pop */}
                                         <div
                                             style={{
                                                 position: "absolute",
                                                 inset: 0,
-                                                background:
-                                                    "linear-gradient(to top, rgba(0,0,0,0.18) 0%, transparent 55%)",
+                                                background: "linear-gradient(to top, rgba(20,17,15,0.24) 0%, transparent 58%)",
                                                 pointerEvents: "none"
                                             }}
                                         />
 
-                                        {/* Status chip – top-left */}
-                                        <div
-                                            style={{
-                                                position: "absolute",
-                                                top: 12,
-                                                left: 12
-                                            }}
-                                        >
+                                        <div style={{ position: "absolute", top: 12, left: 12 }}>
                                             {isOutOfStock ? (
-                                                <span
-                                                    style={{
-                                                        display: "inline-flex",
-                                                        alignItems: "center",
-                                                        gap: 5,
-                                                        background: "rgba(30,30,30,0.82)",
-                                                        backdropFilter: "blur(8px)",
-                                                        color: "#fff",
-                                                        fontWeight: 700,
-                                                        fontSize: 11,
-                                                        padding: "4px 10px",
-                                                        borderRadius: 999,
-                                                        letterSpacing: "0.06em",
-                                                        textTransform: "uppercase"
-                                                    }}
-                                                >
-                                                    <span style={{ fontSize: 9, lineHeight: 1 }}>⬛</span>
-                                                    Hết hàng
-                                                </span>
+                                                <span className="lux-chip lux-chip--dark">Hết hàng</span>
                                             ) : (
-                                                <span
-                                                    style={{
-                                                        display: "inline-flex",
-                                                        alignItems: "center",
-                                                        gap: 5,
-                                                        background: "rgba(220,38,38,0.88)",
-                                                        backdropFilter: "blur(8px)",
-                                                        color: "#fff",
-                                                        fontWeight: 700,
-                                                        fontSize: 11,
-                                                        padding: "4px 10px",
-                                                        borderRadius: 999,
-                                                        letterSpacing: "0.06em",
-                                                        textTransform: "uppercase"
-                                                    }}
-                                                >
-                                                    🔥 Thanh lý
-                                                </span>
+                                                <span className="lux-chip lux-chip--gold">Thanh lý</span>
                                             )}
                                         </div>
 
-                                        {/* Category chip – top-right */}
-                                        <div
-                                            style={{
-                                                position: "absolute",
-                                                top: 12,
-                                                right: 12,
-                                                background: "#fff",
-                                                padding: "4px 10px",
-                                                borderRadius: 999,
-                                                fontSize: 10,
-                                                fontWeight: 700
-                                            }}
-                                        >
-                                            {product.category?.name || "Không có danh mục"}
+                                        <div style={{ position: "absolute", top: 12, right: 12 }}>
+                                            <span className="lux-chip lux-chip--paper">
+                                                {product.category?.name || "Không có danh mục"}
+                                            </span>
                                         </div>
                                     </div>
 
-                                    {/* ── Info block ── */}
                                     <div
                                         style={{
-                                            padding: "18px 20px 20px",
+                                            padding: "20px 22px 22px",
                                             flex: 1,
                                             display: "flex",
                                             flexDirection: "column",
-                                            gap: 10
+                                            gap: 12
                                         }}
                                     >
-                                        {/* Product name */}
                                         <div
                                             style={{
                                                 fontSize: 15,
                                                 fontWeight: 700,
-                                                color: "#111",
-                                                lineHeight: 1.4,
+                                                color: "#1b1714",
+                                                lineHeight: 1.45,
                                                 flex: 1,
                                                 display: "-webkit-box",
                                                 WebkitLineClamp: 2,
@@ -275,16 +209,8 @@ const ProductsPage = () => {
                                             {product.name}
                                         </div>
 
-                                        {/* Divider */}
-                                        <div
-                                            style={{
-                                                height: 1,
-                                                background: "rgba(0,0,0,0.05)",
-                                                borderRadius: 1
-                                            }}
-                                        />
+                                        <div style={{ height: 1, background: "rgba(20,17,15,0.08)" }} />
 
-                                        {/* Price row */}
                                         <div
                                             style={{
                                                 display: "flex",
@@ -297,40 +223,81 @@ const ProductsPage = () => {
                                                     style={{
                                                         fontSize: 13,
                                                         fontWeight: 600,
-                                                        color: "#bbb",
+                                                        color: "#b5aca1",
                                                         letterSpacing: "0.02em"
                                                     }}
                                                 >
                                                     Không còn hàng
                                                 </span>
                                             ) : (
+<<<<<<< HEAD
+                                                <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                                                    <span
+                                                        style={{
+                                                            fontSize: 18,
+                                                            fontWeight: 800,
+                                                            color: "#8d6b36",
+                                                            letterSpacing: "-0.02em",
+                                                            fontFamily: PRICE_FONT_FAMILY
+                                                        }}
+                                                    >
+                                                        {formatCurrency(
+                                                            getProductPrice(product, currentUser?.id)
+                                                        )}
+                                                    </span>
+                                                    {getProductPriceType(product, currentUser?.id) !==
+                                                        "ORIGINAL" && (
+                                                        <span
+                                                            style={{
+                                                                fontSize: 11,
+                                                                fontWeight: 600,
+                                                                color:
+                                                                    getProductPriceType(
+                                                                        product,
+                                                                        currentUser?.id
+                                                                    ) === "LIQUIDATION"
+                                                                        ? "#b0392e"
+                                                                        : "#8d6b36"
+                                                            }}
+                                                        >
+                                                            {PRICE_TYPE_LABEL[
+                                                                getProductPriceType(
+                                                                    product,
+                                                                    currentUser?.id
+                                                                )
+                                                            ]}
+                                                        </span>
+                                                    )}
+                                                </div>
+=======
                                                 <span
                                                     style={{
                                                         fontSize: 18,
                                                         fontWeight: 800,
-                                                        color: "#dc2626",
-                                                        letterSpacing: "-0.02em"
+                                                        color: "#8d6b36",
+                                                        letterSpacing: "-0.02em",
+                                                        fontFamily: "var(--lux-font-display)"
                                                     }}
                                                 >
                                                     {formatCurrency(product.price)}
                                                 </span>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                                             )}
 
-                                            {/* Arrow CTA */}
                                             {!isOutOfStock && (
                                                 <div
                                                     style={{
-                                                        width: 32,
-                                                        height: 32,
+                                                        width: 34,
+                                                        height: 34,
                                                         borderRadius: "50%",
-                                                        background: "#111",
+                                                        background: "#14110f",
                                                         display: "flex",
                                                         alignItems: "center",
                                                         justifyContent: "center",
-                                                        color: "#fff",
-                                                        fontSize: 14,
+                                                        color: "#d8b978",
+                                                        fontSize: 15,
                                                         flexShrink: 0,
-                                                        transition: "transform 0.2s ease"
+                                                        transition: "transform 0.25s var(--lux-ease)"
                                                     }}
                                                     className="card-arrow"
                                                 >
@@ -346,28 +313,20 @@ const ProductsPage = () => {
                 </div>
 
                 {productsPage?.data?.length === 0 && !isLoading && (
-                    <div
-                        style={{
-                            textAlign: "center",
-                            padding: "60px 0",
-                            background: "#fff",
-                            borderRadius: 16
-                        }}
-                    >
+                    <div className="lux-empty">
                         <img
                             src="https://cdni.iconscout.com/illustration/premium/thumb/empty-cart-2130356-1800917.png"
                             alt="Empty"
-                            style={{ width: 200, marginBottom: 20 }}
+                            style={{ width: 190, marginBottom: 18, opacity: 0.7 }}
                         />
-                        <Typography.Title level={4}>Không tìm thấy sản phẩm nào</Typography.Title>
-                        <Typography.Text type="secondary">Vui lòng thử điều chỉnh bộ lọc của bạn</Typography.Text>
+                        <Title level={4} style={{ fontWeight: 600 }}>
+                            Không tìm thấy sản phẩm nào
+                        </Title>
+                        <Text type="secondary">Vui lòng thử điều chỉnh bộ lọc của bạn</Text>
                     </div>
                 )}
 
-                <div
-                    className="pagination-container"
-                    style={{ marginTop: 48, display: "flex", justifyContent: "center" }}
-                >
+                <div className="pagination-container" style={{ marginTop: 52, display: "flex", justifyContent: "center" }}>
                     <Pagination
                         current={currentPage}
                         pageSize={pageSize}

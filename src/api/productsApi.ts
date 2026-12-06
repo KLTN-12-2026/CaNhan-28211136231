@@ -1,5 +1,10 @@
 import { Page } from "@/type/page.type";
+<<<<<<< HEAD
+import { PaymentMethod } from "@/type/order.type";
+import { ExtensionResult, Product, ProductCreateRequest } from "@/type/product.type";
+=======
 import { Product, ProductCreateRequest } from "@/type/product.type";
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import axiosClient from "./axiosClient";
 
 const productsApi = {
@@ -43,8 +48,29 @@ const productsApi = {
         return data;
     },
 
+<<<<<<< HEAD
+    async liquidation(id: number, liquidationPrice: number): Promise<void> {
+        await axiosClient.patch(`/products/${id}/liquidation`, { liquidationPrice });
+    },
+
+    /**
+     * Gia hạn hợp đồng thế chấp (chỉ dành cho sản phẩm trạng thái NEW).
+     * Tiền gia hạn = P × (r_lãi + r_phí) × số ngày gia hạn.
+     */
+    async extendContract(
+        id: number,
+        extensionDays: number = 30,
+        paymentMethod: PaymentMethod = PaymentMethod.STRIPE
+    ): Promise<ExtensionResult> {
+        const { data } = await axiosClient.patch<ExtensionResult>(`/products/${id}/extension`, {
+            extensionDays,
+            paymentMethod
+        });
+        return data;
+=======
     async liquidation(id: number): Promise<void> {
         await axiosClient.patch(`/products/${id}/liquidation`);
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     },
     async getRelated(id: number, page: number = 1, size: number = 5): Promise<Page<Product>> {
         const { data } = await axiosClient.get<Page<Product>>(`/products/${id}/related`, {

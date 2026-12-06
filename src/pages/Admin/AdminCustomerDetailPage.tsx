@@ -1,8 +1,14 @@
 import usersApi from "@/api/usersApi";
 import { useProducts } from "@/hooks/useProducts";
 import { useUsers } from "@/hooks/useUsers";
+<<<<<<< HEAD
+import { NUMBER_FONT_FAMILY } from "@/lib/typography";
+import { Product } from "@/type/product.type";
+import { InfoCircleOutlined, MailOutlined, MoreOutlined, SaveOutlined, UserOutlined } from "@ant-design/icons";
+=======
 import { Product } from "@/type/product.type";
 import { MailOutlined, MoreOutlined, SaveOutlined, UserOutlined } from "@ant-design/icons";
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import { useQueryClient } from "@tanstack/react-query";
 import {
     Avatar,
@@ -19,6 +25,10 @@ import {
     Space,
     Table,
     Tag,
+<<<<<<< HEAD
+    Tooltip,
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     theme,
     Typography,
     type TableProps
@@ -84,7 +94,13 @@ const productColumns: TableProps<Product>["columns"] = [
     {
         title: "Giá",
         dataIndex: "price",
+<<<<<<< HEAD
+        render: (price: number) => (
+            <span style={{ fontFamily: NUMBER_FONT_FAMILY }}>{`${price?.toLocaleString("vi-VN")} đ`}</span>
+        )
+=======
         render: (price: number) => `${price?.toLocaleString("vi-VN")} đ`
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     },
     { title: "Loại", dataIndex: "type" },
     { title: "Ngày bắt đầu", dataIndex: "startDate" },
@@ -92,7 +108,15 @@ const productColumns: TableProps<Product>["columns"] = [
     {
         title: "Lợi nhuận/ngày",
         dataIndex: "dailyProfit",
+<<<<<<< HEAD
+        render: (v: number | undefined) => (
+            <span style={{ fontFamily: NUMBER_FONT_FAMILY }}>
+                {v ? `${v.toLocaleString("vi-VN")} đ` : "N/A"}
+            </span>
+        )
+=======
         render: (v: number | undefined) => (v ? `${v.toLocaleString("vi-VN")} đ` : "N/A")
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     }
 ];
 
@@ -151,7 +175,16 @@ const AdminCustomerDetailPage: React.FC = () => {
 
             queryClient.invalidateQueries({ queryKey: ["users"] });
 
+<<<<<<< HEAD
+            if (values.password) {
+                form.setFieldValue("password", "");
+                message.success("Cập nhật thành công — Mật khẩu đã được đặt lại");
+            } else {
+                message.success("Cập nhật thành công");
+            }
+=======
             message.success("Cập nhật thành công");
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
             navigate("/admin/customers");
         } catch (err) {
             console.error(err);
@@ -224,6 +257,38 @@ const AdminCustomerDetailPage: React.FC = () => {
                                         <Input />
                                     </Form.Item>
                                 </Col>
+<<<<<<< HEAD
+
+                                <Col span={12}>
+                                    <Form.Item
+                                        name="password"
+                                        label={
+                                            <Flex align="center" gap={6}>
+                                                <Text>Mật khẩu</Text>
+                                                <Tooltip title="Để trống nếu không muốn thay đổi mật khẩu">
+                                                    <InfoCircleOutlined style={{ color: token.colorTextDescription }} />
+                                                </Tooltip>
+                                            </Flex>
+                                        }
+                                        extra="Mật khẩu được lưu ở dạng mã hoá. Nhập mới để đặt lại."
+                                        rules={[
+                                            {
+                                                validator: (_: any, value: string) => {
+                                                    if (!value) return Promise.resolve();
+                                                    if (value.length < 6)
+                                                        return Promise.reject(
+                                                            new Error("Mật khẩu phải có ít nhất 6 ký tự")
+                                                        );
+                                                    return Promise.resolve();
+                                                }
+                                            }
+                                        ]}
+                                    >
+                                        <Input.Password placeholder="••••••••" autoComplete="new-password" />
+                                    </Form.Item>
+                                </Col>
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                             </Row>
                         </Form>
                     </Card>
@@ -244,11 +309,21 @@ const AdminCustomerDetailPage: React.FC = () => {
                         <Flex justify="space-around">
                             <div>
                                 <Text>Tổng SP</Text>
+<<<<<<< HEAD
+                                <div style={{ fontFamily: NUMBER_FONT_FAMILY }}>{products.length}</div>
+                            </div>
+                            <div>
+                                <Text>Tổng tiền</Text>
+                                <div style={{ fontFamily: NUMBER_FONT_FAMILY }}>
+                                    {totalValue.toLocaleString()}
+                                </div>
+=======
                                 <div>{products.length}</div>
                             </div>
                             <div>
                                 <Text>Tổng tiền</Text>
                                 <div>{totalValue.toLocaleString()}</div>
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
                             </div>
                         </Flex>
                     </Card>

@@ -1,10 +1,15 @@
 @use "../../base/variables" as *;
 
+// ============================================================
+// CAMDO LUXURY — Admin orders report
+// ============================================================
+
 .orders-report-page {
     .orders-table-card {
-        border-radius: 8px;
-        background-color: #fff;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border-radius: 18px;
+        background-color: #fffdfa;
+        border: 1px solid rgba(20, 17, 15, 0.08);
+        box-shadow: 0 16px 44px -32px rgba(20, 17, 15, 0.5);
 
         .table-toolbar {
             display: flex;
@@ -24,7 +29,8 @@
         }
 
         .ant-table-thead > tr > th {
-            background-color: #fafafa;
+            background-color: #f2ece1;
+            color: #4b443c;
             white-space: nowrap;
         }
 
@@ -39,7 +45,7 @@
         .ant-tag {
             min-width: 80px;
             text-align: center;
-            border-radius: 4px;
+            border-radius: 999px;
         }
     }
 

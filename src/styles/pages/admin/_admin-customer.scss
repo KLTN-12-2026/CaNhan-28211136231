@@ -1,5 +1,9 @@
 @use "../../base/variables" as *;
 
+// ============================================================
+// CAMDO LUXURY — Admin customer detail
+// ============================================================
+
 .user-detail-page {
     .card-header {
         display: flex;
@@ -11,9 +15,10 @@
     .detail-form-card,
     .products-table-card {
         margin-bottom: 24px;
-        background-color: #fff;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        background-color: #fffdfa;
+        border: 1px solid rgba(20, 17, 15, 0.08);
+        border-radius: 16px;
+        box-shadow: 0 16px 44px -32px rgba(20, 17, 15, 0.5);
     }
 
     .products-table-card {
@@ -25,6 +30,7 @@
 
         .ant-table-thead > tr > th {
             background-color: $color-gray;
+            color: #4b443c;
             white-space: nowrap;
         }
 
@@ -35,10 +41,11 @@
 
     .user-profile-card {
         text-align: center;
-        border-radius: 8px;
+        border-radius: 16px;
         padding: 24px;
-        background-color: #fff;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        background-color: #fffdfa;
+        border: 1px solid rgba(20, 17, 15, 0.08);
+        box-shadow: 0 16px 44px -32px rgba(20, 17, 15, 0.5);
 
         .profile-actions {
             margin-top: 16px;
@@ -51,9 +58,6 @@
             align-items: flex-start;
             gap: 8px;
         }
-    }
-
-    @media (max-width: 991px) {
     }
 
     @media (max-width: 767px) {

@@ -3,7 +3,11 @@ import DashboardStatsFeature from "@/features/DashboardStatsFeature";
 import { useUsers } from "@/hooks/useUsers";
 import { UserProfile } from "@/type/user.type";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+<<<<<<< HEAD
+import { Button, Card, Flex, message, Popconfirm, Space, Spin, Table, Tag, theme, Typography, type TableProps } from "antd";
+=======
 import { Button, Card, Flex, message, Popconfirm, Space, Spin, Table, theme, Typography, type TableProps } from "antd";
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -41,6 +45,24 @@ const AdminCustomersPage: React.FC = () => {
         },
         { title: "Email", dataIndex: "email", key: "email" },
         { title: "Địa chỉ", dataIndex: "country", key: "country" },
+<<<<<<< HEAD
+        {
+            title: "Mật khẩu",
+            dataIndex: "hasPassword",
+            key: "hasPassword",
+            render: (hasPassword: boolean | undefined) =>
+                hasPassword ? (
+                    <Tag bordered={false} color="success">
+                        Đã đặt
+                    </Tag>
+                ) : (
+                    <Tag bordered={false} color="default">
+                        Chưa đặt
+                    </Tag>
+                )
+        },
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 
         {
             title: "Thao tác",

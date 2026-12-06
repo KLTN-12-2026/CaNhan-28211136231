@@ -1,74 +1,253 @@
+/* ============================================================
+   CAMDO LUXURY — Global Design System
+   Aesthetic: dark espresso + champagne gold, editorial luxury
+   ============================================================ */
+
 :root {
-    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-    font-weight: 400;
+    /* Brand palette */
+    --lux-ink: #14110f;
+    --lux-ink-2: #1d1916;
+    --lux-ink-3: #2a241f;
+    --lux-gold: #b99256;
+    --lux-gold-soft: #d8b978;
+    --lux-gold-deep: #8d6b36;
+    --lux-cream: #f7f3ec;
+    --lux-paper: #fffdfa;
+    --lux-line: rgba(20, 17, 15, 0.1);
+    --lux-line-strong: rgba(20, 17, 15, 0.18);
 
-    color-scheme: light dark;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #242424;
+    --lux-text: #1b1714;
+    --lux-text-soft: #6d6459;
+    --lux-text-inv: #f3ede3;
+    --lux-text-inv-soft: rgba(243, 237, 227, 0.62);
 
+    --lux-danger: #9a3b2f;
+    --lux-success: #4f7a52;
+
+    /* Typography */
+    --lux-font-display: "Playfair Display", "Times New Roman", serif;
+    --lux-font-body: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+
+    /* Motion */
+    --lux-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    color-scheme: light;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-    font-weight: 500;
-    color: #646cff;
-    text-decoration: inherit;
+* {
+    box-sizing: border-box;
 }
-a:hover {
-    color: #535bf2;
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--lux-cream);
+    color: var(--lux-text);
+    font-family: var(--lux-font-body);
+    line-height: 1.6;
 }
 
 body {
-    margin: 0;
-    min-width: 320px;
+    background-image:
+        radial-gradient(1100px 520px at 82% -8%, rgba(185, 146, 86, 0.14), transparent 62%),
+        radial-gradient(900px 480px at 6% 4%, rgba(20, 17, 15, 0.05), transparent 60%);
+    background-attachment: fixed;
+}
+
+#root {
     min-height: 100vh;
 }
 
-h1 {
-    font-size: 3.2em;
-    line-height: 1.1;
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: var(--lux-font-display);
+    letter-spacing: -0.015em;
+    color: var(--lux-text);
 }
 
-button {
-    border-radius: 8px;
-    border: 1px solid transparent;
-    padding: 0.6em 1.2em;
-    font-size: 1em;
-    font-weight: 500;
-    font-family: inherit;
-    background-color: #1a1a1a;
-    cursor: pointer;
-    transition: border-color 0.25s;
-}
-button:hover {
-    border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-    outline: 4px auto -webkit-focus-ring-color;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-@media (prefers-color-scheme: light) {
-    :root {
-        color: #213547;
-        background-color: #ffffff;
+/* ---------- Ant Design overrides ---------- */
+.ant-typography {
+    font-family: var(--lux-font-body);
+}
+
+.ant-btn {
+    font-family: var(--lux-font-body);
+    letter-spacing: 0.02em;
+}
+
+.ant-btn-primary {
+    box-shadow: none;
+}
+
+.ant-card {
+    border-color: var(--lux-line);
+}
+
+/* ---------- Luxury surfaces ---------- */
+.lux-card {
+    background: var(--lux-paper);
+    border: 1px solid var(--lux-line);
+    border-radius: 18px;
+    box-shadow: 0 18px 50px -28px rgba(20, 17, 15, 0.45);
+}
+
+.lux-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--lux-gold-deep);
+}
+
+.lux-eyebrow--inv {
+    color: var(--lux-gold-soft);
+}
+
+.lux-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lux-gold), transparent);
+    opacity: 0.45;
+}
+
+<<<<<<< HEAD
+/* ---------- Con số: Times New Roman ---------- */
+/*
+ * Mọi chữ số trong khu vực quản trị đều hiển thị bằng Times New Roman.
+ * Dùng @font-face với unicode-range giới hạn đúng các ký tự số để không ảnh hưởng
+ * tới chữ viết — mọi chữ khác vẫn dùng font chữ thân bài của hệ thống.
+ */
+@font-face {
+    font-family: "Camdo Numbers";
+    src:
+        local("Times New Roman"),
+        local("TimesNewRomanPSMT"),
+        local("TimesNewRomanPS"),
+        local("Times");
+    unicode-range:
+        U+0030-0039,
+        U+002C,
+        U+002E,
+        U+0025,
+        U+002B,
+        U+002D,
+        U+003A,
+        U+002F;
+    font-display: swap;
+}
+
+/* Khu vực quản trị — đặt font số đứng trước font chữ thân bài. */
+.admin-numbers-scope,
+.admin-numbers-scope .ant-typography,
+.admin-numbers-scope .ant-table,
+.admin-numbers-scope .ant-statistic,
+.admin-numbers-scope .ant-pagination,
+.admin-numbers-scope .ant-tag,
+.admin-numbers-scope input,
+.admin-numbers-scope .ant-input-number,
+.admin-numbers-scope .ant-btn,
+.admin-numbers-scope .ant-select,
+.admin-numbers-scope .ant-form {
+    font-family: "Camdo Numbers", var(--lux-font-body), "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+/* Class tiện ích áp dụng trực tiếp cho một khối số cụ thể. */
+.lux-number,
+.lux-number * {
+    font-family: "Times New Roman", Times, serif;
+}
+
+/*
+ * Trang chi tiết sản phẩm — toàn bộ khu vực thông tin (tên sản phẩm, giá, bảng chi tiết,
+ * mô tả, nút bấm) hiển thị bằng Times New Roman để đồng bộ với phần giá.
+ *
+ * Dùng !important để ghi đè các quy tắc font của Ant Design (.ant-typography, .ant-btn)
+ * vốn đặt font thân bài ở mức class.
+ */
+.product-detail-typography,
+.product-detail-typography *,
+.product-detail-typography .ant-typography,
+.product-detail-typography .ant-btn,
+.product-detail-typography .ant-descriptions,
+.product-detail-typography .ant-descriptions-item,
+.product-detail-typography .ant-descriptions-item-label,
+.product-detail-typography .ant-descriptions-item-content {
+    font-family: "Times New Roman", Times, serif !important;
+}
+
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
+/* ---------- Motion ---------- */
+@keyframes luxFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
     }
-    a:hover {
-        color: #747bff;
-    }
-    button {
-        background-color: #f9f9f9;
+    to {
+        opacity: 1;
+        transform: none;
     }
 }
 
+@keyframes luxFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.lux-reveal {
+    opacity: 0;
+    animation: luxFadeUp 0.9s var(--lux-ease) forwards;
+}
+
+.lux-reveal-1 {
+    animation-delay: 0.05s;
+}
+.lux-reveal-2 {
+    animation-delay: 0.16s;
+}
+.lux-reveal-3 {
+    animation-delay: 0.27s;
+}
+.lux-reveal-4 {
+    animation-delay: 0.38s;
+}
+.lux-reveal-5 {
+    animation-delay: 0.49s;
+}
+.lux-reveal-6 {
+    animation-delay: 0.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lux-reveal {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+/* ---------- Legacy hover hooks ---------- */
 .product-card-hover:hover > div {
     transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
-    border-color: #1677ff !important;
+    box-shadow: 0 26px 60px -30px rgba(20, 17, 15, 0.55) !important;
+    border-color: rgba(185, 146, 86, 0.55) !important;
 }
 
 .product-card-hover:hover img {

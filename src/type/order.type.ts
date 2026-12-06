@@ -1,5 +1,10 @@
 export enum PaymentMethod {
     STRIPE = "STRIPE",
+<<<<<<< HEAD
+    /** Thanh toán qua QR ngân hàng (VietQR) — khách quét mã và chuyển khoản trực tiếp */
+    BANK_QR = "BANK_QR",
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
     COD = "COD"
 }
 
@@ -34,7 +39,31 @@ export interface CheckoutResponse {
 
 export interface OrderStatusResponse {
     orderId: number;
+<<<<<<< HEAD
+    /** Trạng thái đơn hàng */
+    orderStatus: OrderStatus;
+    /** Trạng thái thanh toán */
+    paymentStatus: "PENDING" | "SUCCESS" | "FAILED" | "REFUNDED";
+}
+
+/** Thông tin mã QR ngân hàng để khách quét và chuyển khoản */
+export interface BankQrInfo {
+    orderId: number;
+    /** URL ảnh mã QR */
+    qrImageUrl: string;
+    /** Số tài khoản nhận tiền */
+    accountNumber: string;
+    /** Tên chủ tài khoản */
+    accountName: string;
+    /** Mã ngân hàng (theo mã SWIFT) */
+    bankCode: string;
+    /** Số tiền cần chuyển */
+    amount: number;
+    /** Nội dung chuyển khoản — dùng để đối soát */
+    transferContent: string;
+=======
     status: OrderStatus;
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 }
 
 export interface OrderItemResponse {

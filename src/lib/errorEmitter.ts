@@ -1,3 +1,5 @@
+import { errorMessage } from "./errorMessage";
+
 type ErrorEvent = {
     message: string;
     fullDetail: string;
@@ -9,7 +11,7 @@ const listeners: Listener[] = [];
 
 export const errorEmitter = {
     emit(event: ErrorEvent) {
-        listeners.forEach((listener) => listener(event));
+        listeners.forEach((listener) => listener({ ...event, message: errorMessage(event.message) }));
     },
     on(listener: Listener) {
         listeners.push(listener);

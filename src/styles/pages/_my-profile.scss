@@ -1,10 +1,36 @@
-.my-profile-page .profile-card {
-    background: #fff;
+// ============================================================
+// CAMDO LUXURY — My profile
+// ============================================================
+
+.my-profile-page {
+    padding: clamp(20px, 4vw, 48px) 20px;
+
+    .profile-card {
+        background: #fffdfa;
+    }
+<<<<<<< HEAD
+
+    &__lock-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 15px;
+        color: #b99256;
+        background: rgba(185, 146, 86, 0.12);
+        border: 1px solid rgba(185, 146, 86, 0.28);
+    }
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 }
 
 .ant-form-item-label > label {
-    font-weight: 500;
-    color: #222;
+    font-weight: 600;
+    color: #1b1714;
+    letter-spacing: 0.01em;
 }
 
 @media (max-width: 768px) {

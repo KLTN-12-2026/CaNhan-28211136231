@@ -1,3 +1,7 @@
+// ============================================================
+// CAMDO LUXURY — Reset
+// ============================================================
+
 #root,
 .ant-app {
     width: 100%;
@@ -24,4 +28,9 @@ ul.ant-list-items {
     align-items: center;
     justify-content: center;
     font-size: inherit;
+}
+
+/* Ant Design dark menu refinement (admin sider) */
+.ant-menu-dark .ant-menu-item-selected {
+    background: linear-gradient(135deg, #d8b978, #b99256) !important;
 }

@@ -1,6 +1,10 @@
 // [UI ONLY] Redesigned AdminCategoriesPage with improved toolbar and table styling
 import categoriesApi from "@/api/categoriesApi";
 import { useCategories } from "@/hooks/useCategories";
+<<<<<<< HEAD
+import { NUMBER_FONT_FAMILY } from "@/lib/typography";
+=======
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
 import { Category } from "@/type/category.type";
 import { DeleteOutlined, EditOutlined, PlusOutlined, SearchOutlined } from "@ant-design/icons";
 import { Button, Card, Flex, Input, message, Popconfirm, Select, Space, Table, Tag, theme, Typography } from "antd";
@@ -80,7 +84,17 @@ const AdminCategoriesPage: React.FC = () => {
             dataIndex: "createdAt",
             key: "createdAt",
             render: (date: string) =>
+<<<<<<< HEAD
+                date ? (
+                    <Text type="secondary" style={{ fontFamily: NUMBER_FONT_FAMILY }}>
+                        {dayjs(date).format("DD/MM/YYYY HH:mm")}
+                    </Text>
+                ) : (
+                    "-"
+                )
+=======
                 date ? <Text type="secondary">{dayjs(date).format("DD/MM/YYYY HH:mm")}</Text> : "-"
+>>>>>>> 02d5f3c679be822302f0e39e6b88981f0055c303
         },
         {
             title: "Trạng thái",
