@@ -70,6 +70,7 @@ export default defineConfig([
                     bracketSameLine: false,
                     endOfLine: "auto",
                     plugins: ["prettier-plugin-organize-imports"]
+			#configjs
                 }
             ]
         }
