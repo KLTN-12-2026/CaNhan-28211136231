@@ -1,0 +1,129 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: backend
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/pawn?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:r00t}
+  jpa:
+    auditor-aware-ref: JpaAuditingConfig
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  security:
+    secret-key: ${JWT_SECRET_KEY:a89c31e68731757d7100da93c2e301b36ee46383f8f951784bae6817ae8fa6c5d0488aca222143ab3f8bb0d7fe74ace3c1817a00e96ef2d91ef767242469cb76d705356db74e5c9df85d51de35b8037d2582b016b7c4ebdf42115ab6ff60e57fce9fdce188e39449c2c9815a0e058d6b459d00f2d149ec1181081307fac682c4f03ab073169d4c1c391cc8e5e92b49e1ce8ce2e73742}
+  ai:
+    retry:
+      max-attempts: 3
+      backoff:
+        initial-interval: 1s
+        multiplier: 2
+        max-interval: 2s
+    openai:
+      api-key: ${GEMINI_API_KEY:not-configured}
+      base-url: ${AI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+      chat:
+        completions-path: /chat/completions
+        options:
+          model: ${GEMINI_MODEL:gemini-4-hydrogen}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:myredispassword}
+      timeout: 10000
+  servlet:
+    multipart:
+      enabled: true
+      fileSizeThreshold: 100MB
+      max-file-size: 100MB
+      max-request-size: 100MB
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:true}
+
+app:
+  ai:
+    ocr:
+      total-timeout: ${GEMINI_OCR_TOTAL_TIMEOUT:45s}
+      fallback-model: ${GEMINI_OCR_FALLBACK_MODEL:gemini-3.6-flash}
+  mail:
+    # Bật chức năng gửi email (quên mật khẩu). Khi tắt, mật khẩu mới được trả về trực tiếp
+    # cho giao diện để dùng trong môi trường local.
+    enabled: ${MAIL_ENABLED:false}
+    from: ${MAIL_FROM:${MAIL_USERNAME:}}
+    from-name: ${MAIL_FROM_NAME:Camdo Luxury}
+
+jobrunr:
+  background-job-server:
+    enabled: true
+  job-scheduler:
+    enabled: true
+  dashboard:
+    enabled: ${JOBRUNR_DASHBOARD_ENABLED:false}
+    port: ${JOBRUNR_DASHBOARD_PORT:8000}
+    username: ${JOBRUNR_USERNAME:admin}
+    password: ${JOBRUNR_PASSWORD:admin}
+
+stripe:
+  secret-key: 
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET}
+  success-url: ${STRIPE_SUCCESS_URL:${frontend.base-url}/payment-success}
+  cancel-url: ${STRIPE_CANCEL_URL:${frontend.base-url}/mycart}
+
+# Thanh toán bằng QR ngân hàng (VietQR) — khách quét mã và chuyển khoản trực tiếp.
+# Đối soát giao dịch qua API Thuê API Bank (https://thueapibank.vn).
+bank-qr:
+  # Số tài khoản nhận tiền
+  account-number: ${BANK_QR_ACCOUNT_NUMBER:}
+  # Tên chủ tài khoản hiển thị trên QR
+  account-name: ${BANK_QR_ACCOUNT_NAME:}
+  # Mã ngân hàng theo mã SWIFT (dùng cho VietQR): 970436 = Vietcombank, 970416 = ACB
+  bank-code: ${BANK_QR_BANK_CODE:970436}
+  # Base URL tạo ảnh QR
+  image-base-url: ${BANK_QR_IMAGE_BASE_URL:https://img.vietqr.io/image}
+  # Token API đối soát giao dịch của Thuê API Bank
+  thue-api-token: ${THUE_API_BANK_TOKEN:}
+  # Phiên bản API lịch sử giao dịch: v1 | v2 | v3
+  thue-api-version: ${THUE_API_BANK_VERSION:v2}
+  # Base URL của Thuê API Bank
+  thue-api-base-url: ${THUE_API_BANK_BASE_URL:https://thueapibank.vn}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    config-url: /v3/api-docs/swagger-config
+    url: /v3/api-docs
+
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    max-swallow-size: 100MB
+    max-http-form-post-size: 100MB
+
+frontend:
+  base-url: ${FRONTEND_BASE_URL:http://localhost:5173}
+
+aws:
+  s3:
+    access-key: ${AWS_S3_ACCESS_KEY:minioadmin}
+    secret-key: ${AWS_S3_SECRET_KEY:minioadmin}
+    endpoint: ${AWS_S3_ENDPOINT:http://localhost:9000}
+    bucket: ${AWS_S3_BUCKET:pawn}

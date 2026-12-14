@@ -1,0 +1,77 @@
+version: '3.9'
+
+services:
+
+  minio:
+    image: pgsty/silo:latest
+    restart: unless-stopped
+    ports:
+      - "9000:9000" # Cổng MinIO S3 API
+      - "9001:9001" # Cổng giao diện quản trị (Console)
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+
+  mysql:
+    image: mysql:8
+    restart: unless-stopped
+    ports:
+      - 3306:3306
+    expose:
+      - 3306
+    environment:
+      MYSQL_ROOT_PASSWORD: r00t
+      MYSQL_PASSWORD: r00t
+      MYSQL_DATABASE: pawn
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pr00t"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  pawn-service-be:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      mysql:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      redis:
+        condition: service_started
+    restart: always
+    ports:
+      - "${BE_PORT}:8080"
+    environment:
+#      - SPRING_PROFILES_ACTIVE=mysql
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/pawn?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=r00t
+      - AWS_S3_ENDPOINT=http://minio:9000
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET:?Set STRIPE_WEBHOOK_SECRET in .env}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-not-configured}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-4-hydrogen}
+      - GEMINI_OCR_FALLBACK_MODEL=${GEMINI_OCR_FALLBACK_MODEL:-gemini-3.6-flash}
+      - GEMINI_OCR_TOTAL_TIMEOUT=${GEMINI_OCR_TOTAL_TIMEOUT:-45s}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-myredispassword}
+
+  redis:
+    image: redis:latest
+    restart: unless-stopped
+    container_name: redis-server
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass ${REDIS_PASSWORD:-myredispassword}
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD:-myredispassword}
+
+volumes:
+  minio_data:
+    driver: local
